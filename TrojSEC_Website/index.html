@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="trojsec-mark-white.svg">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" type="image/x-icon" href="trojsec-mark-white.svg" sizes="any">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrojSEC | Security Research</title>
+    <script src="https://cdn.tailwindcss.com/"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Space Grotesk', 'system-ui', 'sans-serif'],
+                        body: ['Manrope', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; overflow-x: hidden; max-width: 100vw; }
+        body { font-family: 'Manrope', system-ui, sans-serif; background: #030303; color: #ffffff; overflow-x: hidden; max-width: 100vw; position: relative; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Space Grotesk', system-ui, sans-serif; }
+
+        /* Mobile navbar: always solid background so logo is visible */
+        @media (max-width: 768px) {
+            #navbar {
+                background: rgba(3,3,3,0.95) !important;
+                backdrop-filter: blur(16px) !important;
+                -webkit-backdrop-filter: blur(16px) !important;
+                border-bottom: 1px solid rgba(255,255,255,0.06) !important;
+            }
+        }
+
+        /* Mobile menu: solid background, better z-index handling */
+        .mobile-menu {
+            background: #030303 !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            display: flex;
+            visibility: hidden;
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, visibility 0.3s;
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+            visibility: visible;
+            opacity: 1;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #030303; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track { animation: marquee 30s linear infinite; }
+        .marquee-track:hover { animation-play-state: paused; }
+
+        @keyframes scanline {
+            0% { top: -2px; }
+            100% { top: 100%; }
+        }
+        .scan-line {
+            position: absolute; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent);
+            animation: scanline 4s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 0.4; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+        .pulse-ring { animation: pulse-ring 2s ease-out infinite; }
+        .pulse-ring-delay { animation: pulse-ring 2s ease-out 0.6s infinite; }
+
+        .glow-hover { transition: all 0.5s ease; }
+        .glow-hover:hover { box-shadow: 0 0 40px rgba(255,255,255,0.08); }
+
+        .pentest-card:hover { box-shadow: 0 0 25px rgba(127,29,29,0.1), inset 0 0 25px rgba(127,29,29,0.01); }
+        .pentest-card::after {
+            content: ''; position: absolute; inset: 0; border-radius: 1rem;
+            background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(153,27,27,0.04) 0%, transparent 60%);
+            opacity: 0; transition: opacity 0.5s ease; pointer-events: none;
+        }
+        .pentest-card:hover::after { opacity: 1; }
+
+        .ir-card:hover { box-shadow: 0 0 25px rgba(30,58,138,0.1), inset 0 0 25px rgba(30,58,138,0.01); }
+        .ir-card::after {
+            content: ''; position: absolute; inset: 0; border-radius: 1rem;
+            background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(37,99,235,0.04) 0%, transparent 60%);
+            opacity: 0; transition: opacity 0.5s ease; pointer-events: none;
+        }
+        .ir-card:hover::after { opacity: 1; }
+
+        .social-card:hover { box-shadow: 0 0 25px rgba(120,53,15,0.1), inset 0 0 25px rgba(120,53,15,0.01); }
+        .social-card::after {
+            content: ''; position: absolute; inset: 0; border-radius: 1rem;
+            background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(146,64,14,0.04) 0%, transparent 60%);
+            opacity: 0; transition: opacity 0.5s ease; pointer-events: none;
+        }
+        .social-card:hover::after { opacity: 1; }
+
+        .credential-card:hover { box-shadow: 0 0 30px rgba(148,163,184,0.12), inset 0 0 30px rgba(148,163,184,0.03); }
+        .credential-card::after {
+            content: ''; position: absolute; inset: 0; border-radius: 1rem;
+            background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(148,163,184,0.06) 0%, transparent 60%);
+            opacity: 0; transition: opacity 0.5s ease; pointer-events: none;
+        }
+        .credential-card:hover::after { opacity: 1; }
+
+        .darkweb-card:hover { box-shadow: 0 0 25px rgba(88,28,135,0.1), inset 0 0 25px rgba(88,28,135,0.01); }
+        .darkweb-card::after {
+            content: ''; position: absolute; inset: 0; border-radius: 1rem;
+            background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(107,33,168,0.04) 0%, transparent 60%);
+            opacity: 0; transition: opacity 0.5s ease; pointer-events: none;
+        }
+        .darkweb-card:hover::after { opacity: 1; }
+
+        .edr-card:hover { box-shadow: 0 0 25px rgba(17,94,89,0.1), inset 0 0 25px rgba(17,94,89,0.01); }
+        .edr-card::after {
+            content: ''; position: absolute; inset: 0; border-radius: 1rem;
+            background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(19,78,74,0.04) 0%, transparent 60%);
+            opacity: 0; transition: opacity 0.5s ease; pointer-events: none;
+        }
+        .edr-card:hover::after { opacity: 1; }
+
+        .nav-link {
+            position: relative; overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .nav-link::before {
+            content: ''; position: absolute; inset: 0; border-radius: 0.5rem;
+            background: radial-gradient(circle at var(--nav-mx, 50%) var(--nav-my, 50%), rgba(255,255,255,0.08) 0%, transparent 70%);
+            opacity: 0; transition: opacity 0.4s ease; pointer-events: none;
+        }
+        .nav-link:hover::before { opacity: 1; }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: 2px; left: 50%; width: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+            transform: translateX(-50%); transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .nav-link:hover::after { width: 70%; }
+        .nav-link:hover { text-shadow: 0 0 12px rgba(255,255,255,0.3); }
+
+        .brand-name {
+            font-family: 'Space Grotesk', system-ui, sans-serif;
+            font-weight: 700; font-size: 16px; letter-spacing: 0.2em; text-transform: uppercase;
+        }
+        .brand-dark { color: rgba(255,255,255,0.9); }
+        .brand-force {
+            background: linear-gradient(135deg, #ffffff 0%, #555555 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .brand-divider {
+            width: 1px; height: 28px; background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.22), transparent);
+            margin: 0 12px;
+        }
+        .brand-tagline {
+            font-family: 'Manrope', system-ui, sans-serif;
+            font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+            color: rgba(255,255,255,0.32);
+        }
+
+        @keyframes chrome-sweep {
+            0% { background-position: 200% center; -webkit-text-fill-color: transparent; }
+            85% { background-position: -200% center; -webkit-text-fill-color: transparent; }
+            100% { -webkit-text-fill-color: white; }
+        }
+        .brand-name-dark {
+            background: linear-gradient(
+                105deg,
+                rgba(255,255,255,0.06) 0%,
+                rgba(255,255,255,0.06) 30%,
+                rgba(255,255,255,0.7) 45%,
+                rgba(255,255,255,0.06) 60%,
+                rgba(255,255,255,0.06) 100%
+            );
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: chrome-sweep 4s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+            filter: drop-shadow(0 0 40px rgba(255,255,255,0.03));
+        }
+        .brand-name-force {
+            background: linear-gradient(
+                105deg,
+                rgba(255,255,255,0.08) 0%,
+                rgba(255,255,255,0.08) 30%,
+                rgba(255,255,255,1) 45%,
+                rgba(255,255,255,0.08) 60%,
+                rgba(255,255,255,0.08) 100%
+            );
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: chrome-sweep 4s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+            animation-delay: 0.8s;
+            filter: drop-shadow(0 0 60px rgba(255,255,255,0.06));
+        }
+
+        .card-shine { position: relative; overflow: hidden; }
+        .card-shine::before {
+            content: '';
+            position: absolute; top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.02) 50%, transparent 60%);
+            transition: all 0.6s ease;
+            transform: translate(-50%, -50%);
+        }
+        .card-shine:hover::before { transform: translate(50%, 50%); }
+
+        .grid-bg {
+            background-image:
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        .counter-value { font-variant-numeric: tabular-nums; }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        .cursor-blink { animation: blink 1s step-end infinite; }
+
+        .noise::after {
+            content: '';
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none; z-index: 9999; opacity: 0.5;
+        }
+
+        @keyframes dash-pulse {
+            0%, 100% { opacity: 0.15; }
+            50% { opacity: 0.25; }
+        }
+        .dash-pulse { animation: dash-pulse 3s ease-in-out infinite; }
+
+        @keyframes dash-scan {
+            0% { left: -20%; }
+            100% { left: 120%; }
+        }
+        .dash-scan { animation: dash-scan 6s linear infinite; }
+
+        @keyframes chart-draw {
+            0% { stroke-dashoffset: 600; }
+            100% { stroke-dashoffset: 0; }
+        }
+        .chart-line-anim {
+            stroke-dasharray: 600;
+            stroke-dashoffset: 600;
+            animation: chart-draw 3s ease-out forwards;
+        }
+
+        @keyframes bar-grow {
+            0% { transform: scaleY(0); }
+            100% { transform: scaleY(1); }
+        }
+        .bar-anim {
+            transform-origin: bottom;
+            animation: bar-grow 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="noise">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-[background,border-color] duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group relative self-stretch">
+                <div class="absolute -inset-3 bg-white/[0.03] rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm"></div>
+<img src="trojsec-mark-white.svg" alt="TrojSEC Logo" class="relative h-7 sm:h-10 w-auto object-contain group-hover:scale-105 transition-transform duration-500">
+<div class="flex items-center self-center">
+    <div class="brand-divider"></div>
+    <div class="flex flex-col justify-center leading-tight">
+        <span class="brand-name normal-case text-xl sm:text-2xl whitespace-nowrap"><span class="brand-dark normal-case">Troj</span><span class="brand-force normal-case">SEC</span></span>
+        <span class="brand-tagline hidden sm:inline">Security Research</span>
+    </div>
+</div>
+            </a>
+
+            <div class="hidden md:flex items-center gap-0.5">
+                <a href="#services" class="nav-link px-4 py-2.5 text-[13px] font-medium tracking-wide text-white/50 hover:text-white rounded-lg">Services</a>
+                <a href="#solutions" class="nav-link px-4 py-2.5 text-[13px] font-medium tracking-wide text-white/50 hover:text-white rounded-lg">Solutions</a>
+                <a class='nav-link px-4 py-2.5 text-[13px] font-medium tracking-wide text-white/50 hover:text-white rounded-lg' href='about.html'>About</a>
+                <a class='nav-link px-4 py-2.5 text-[13px] font-medium tracking-wide text-white/50 hover:text-white rounded-lg' href='team.html'>Team</a>
+                <a class='nav-link px-4 py-2.5 text-[13px] font-medium tracking-wide text-white/50 hover:text-white rounded-lg' href='pricing.html'>Pricing</a>
+                <a class='nav-link px-4 py-2.5 text-[13px] font-medium tracking-wide text-white/50 hover:text-white rounded-lg' href='contact.html'>Contact</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a class='hidden md:inline-flex items-center gap-2 px-5 py-2.5 bg-white text-black text-[13px] font-semibold tracking-wide rounded-lg border border-white/20 hover:bg-white/90 hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] transition-all duration-300' href='contact.html'>
+                    Get Protected
+                    <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-0.5 transition-transform"></i>
+                </a>
+                <button id="menuBtn" class="md:hidden w-11 h-11 flex flex-col items-center justify-center gap-1.5">
+                    <span class="w-6 h-px bg-white transition-all duration-300" id="bar1"></span>
+                    <span class="w-4 h-px bg-white transition-all duration-300 ml-auto" id="bar2"></span>
+                    <span class="w-6 h-px bg-white transition-all duration-300" id="bar3"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-0 z-40 bg-[#030303] flex flex-col items-center justify-center gap-8 overflow-y-auto py-10 pt-20">
+        <div class="flex flex-col items-center mb-6">
+            <img src="trojsec-mark-white.svg" alt="TROJSEC Logo" class="h-14 w-auto object-contain">
+            <div class="mt-3 flex flex-col items-center">
+                <span class="brand-name text-lg"><span class="brand-dark">Troj</span><span class="brand-force">SEC</span></span>
+                <span class="brand-tagline mt-0.5">Security Research</span>
+            </div>
+        </div>
+        <a href="#services" class="text-2xl font-heading font-bold text-white/80 hover:text-white transition-colors py-2" onclick="closeMobileMenu()">Services</a>
+        <a href="#solutions" class="text-2xl font-heading font-bold text-white/80 hover:text-white transition-colors py-2" onclick="closeMobileMenu()">Solutions</a>
+        <a class='text-2xl font-heading font-bold text-white/80 hover:text-white transition-colors py-2' href='about.html' onclick='closeMobileMenu()'>About</a>
+        <a class='text-2xl font-heading font-bold text-white/80 hover:text-white transition-colors py-2' href='team.html' onclick='closeMobileMenu()'>Team</a>
+        <a class='text-2xl font-heading font-bold text-white/80 hover:text-white transition-colors py-2' href='pricing.html' onclick='closeMobileMenu()'>Pricing</a>
+        <a class='text-2xl font-heading font-bold text-white/80 hover:text-white transition-colors py-2' href='contact.html' onclick='closeMobileMenu()'>Contact</a>
+        <a class='mt-4 px-8 py-3 bg-white text-black font-medium rounded-lg' href='contact.html' onclick='closeMobileMenu()'>Get Protected</a>
+    </div>
+
+    <!-- 1. HERO -->
+    <section class="relative min-h-screen flex items-center justify-center grid-bg overflow-hidden">
+        <div class="absolute top-[35%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] md:w-[600px] md:h-[600px] rounded-full border border-white/5"></div>
+        <div class="absolute top-[35%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] h-[200px] md:w-[400px] md:h-[400px] rounded-full border border-white/5"></div>
+        <div class="absolute top-[35%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100px] h-[100px] md:w-[200px] md:h-[200px] rounded-full border border-white/10"></div>
+
+        <div class="absolute top-[35%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full">
+            <div class="absolute inset-0 bg-white/30 rounded-full pulse-ring"></div>
+            <div class="absolute inset-0 bg-white/20 rounded-full pulse-ring-delay"></div>
+        </div>
+
+        <div class="scan-line"></div>
+
+        <div class="absolute top-40 md:top-44 left-10 md:left-20 px-3 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-xs text-white/50 font-mono hidden md:block">
+            <i class="fa-solid fa-circle text-[6px] text-white/40 mr-2"></i>OFFENSIVE OPERATIONS
+        </div>
+        <div class="absolute top-56 md:top-64 right-10 md:right-24 px-3 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-xs text-white/50 font-mono hidden md:block">
+            <i class="fa-solid fa-crosshairs text-[8px] text-white/40 mr-2"></i>FIND. PROVE. FIX.
+        </div>
+        <div class="absolute bottom-40 left-16 md:left-32 px-3 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-xs text-white/50 font-mono hidden md:block">
+            <i class="fa-solid fa-shield text-[8px] text-white/40 mr-2"></i>NO FALSE POSITIVES
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 mb-8">
+                <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                <span class="text-sm text-white/60 font-body">Offensive security research, hands-on</span>
+            </div>
+
+            <h1 class="font-heading font-bold text-4xl md:text-7xl lg:text-[96px] leading-[0.9] tracking-tight mb-8">
+                <span class="block text-white">Break It</span>
+                <span class="block text-gradient">Before They Do</span>
+            </h1>
+
+            <p class="text-lg md:text-xl text-white/50 font-light leading-relaxed max-w-2xl mx-auto mb-12">
+                Independent offensive security research — attack surface mapping, dark web exposure tracking, and hands-on vulnerability testing.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a class='group w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 bg-white text-black font-medium rounded-xl hover:bg-white/90 transition-all duration-300 hover:shadow-[0_0_40px_rgba(255,255,255,0.1)]' href='contact.html'>
+                    Get In Touch
+                    <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a class='w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 border border-white/15 text-white/80 font-medium rounded-xl hover:bg-white/5 hover:border-white/25 transition-all duration-300' href='sample-report.html'>
+                    <i class="fa-solid fa-file-lines text-[12px]"></i>
+                    View Sample Report
+                </a>
+            </div>
+
+            <div class="mt-16 max-w-lg mx-auto">
+                <div class="rounded-xl border border-white/10 bg-white/[0.02] backdrop-blur-sm overflow-hidden">
+                    <div class="flex items-center gap-2 px-4 py-3 border-b border-white/10">
+                        <div class="w-3 h-3 rounded-full bg-white/10"></div>
+                        <div class="w-3 h-3 rounded-full bg-white/10"></div>
+                        <div class="w-3 h-3 rounded-full bg-white/10"></div>
+                        <span class="ml-3 text-xs text-white/30 font-mono">trojsec-terminal</span>
+                    </div>
+                    <div id="terminal-body" class="p-3 sm:p-4 font-mono text-xs sm:text-sm text-left min-h-[180px] sm:min-h-[260px]">
+                        <span id="terminal-content"></span><span id="terminal-cursor" class="cursor-blink text-white">▊</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1.4. AVAILABILITY BAND -->
+    <section class="border-t border-white/10 bg-[#050505] relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-center sm:text-left">
+            <div class="flex items-center gap-3">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white/40 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-white/80"></span>
+                </span>
+                <span class="text-xs text-white/40 tracking-[0.25em] uppercase font-body font-bold">Availability</span>
+            </div>
+            <span class="hidden sm:inline text-white/15">|</span>
+            <p class="text-sm text-white/70 font-light">Currently taking on a limited number of independent engagements.</p>
+            <span class="hidden sm:inline text-white/15">|</span>
+            <a class='text-sm text-white font-medium hover:text-white/70 transition-colors inline-flex items-center gap-1.5' href='contact.html'>
+                Get in touch <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 1.5. TRUSTED BY -->
+    <section class="py-12 border-t border-white/10 relative overflow-hidden bg-[#030303] z-20">
+        <div class="max-w-7xl mx-auto px-6 mb-8 text-center">
+            <span class="text-xs text-white/30 tracking-widest uppercase font-body">Core Focus Areas</span>
+        </div>
+        <div class="relative flex overflow-hidden group">
+            <div class="absolute left-0 top-0 bottom-0 w-12 md:w-24 bg-gradient-to-r from-[#030303] to-transparent z-10 pointer-events-none"></div>
+            <div class="absolute right-0 top-0 bottom-0 w-12 md:w-24 bg-gradient-to-l from-[#030303] to-transparent z-10 pointer-events-none"></div>
+            
+            <div class="marquee-track flex items-center gap-16 md:gap-24 pr-16 md:pr-24 whitespace-nowrap" style="width: max-content; animation-duration: 40s;">
+                <!-- Set 1 -->
+                <span class="font-heading font-bold text-xl md:text-2xl tracking-widest text-white/50 hover:text-white transition-colors duration-300">ATTACK SURFACE MANAGEMENT</span>
+                <span class="font-heading font-bold text-xl md:text-2xl tracking-widest text-white/50 hover:text-white transition-colors duration-300">DARK WEB MONITORING</span>
+                <span class="font-heading font-bold text-xl md:text-2xl tracking-widest text-white/50 hover:text-white transition-colors duration-300">VULNERABILITY RESEARCH</span>
+                <span class="font-heading font-bold text-xl md:text-2xl tracking-widest text-white/50 hover:text-white transition-colors duration-300">BUG BOUNTY</span>
+                <span class="font-heading font-bold text-xl md:text-2xl tracking-widest text-white/50 hover:text-white transition-colors duration-300">THREAT DETECTION</span>
+                <!-- Set 2 -->
+                <span class="font-heading font-bold text-xl md:text-2xl tracking-widest text-white/50 hover:text-white transition-colors duration-300">ATTACK SURFACE MANAGEMENT</span>
+                <span class="font-heading font-bold text-xl md:text-2xl tracking-widest text-white/50 hover:text-white transition-colors duration-300">DARK WEB MONITORING</span>
+                <span class="font-heading font-bold text-xl md:text-2xl tracking-widest text-white/50 hover:text-white transition-colors duration-300">VULNERABILITY RESEARCH</span>
+                <span class="font-heading font-bold text-xl md:text-2xl tracking-widest text-white/50 hover:text-white transition-colors duration-300">BUG BOUNTY</span>
+                <span class="font-heading font-bold text-xl md:text-2xl tracking-widest text-white/50 hover:text-white transition-colors duration-300">THREAT DETECTION</span>
+                <!-- Set 3 -->
+                <span class="font-heading font-bold text-xl md:text-2xl tracking-widest text-white/50 hover:text-white transition-colors duration-300">ATTACK SURFACE MANAGEMENT</span>
+                <span class="font-heading font-bold text-xl md:text-2xl tracking-widest text-white/50 hover:text-white transition-colors duration-300">DARK WEB MONITORING</span>
+                <span class="font-heading font-bold text-xl md:text-2xl tracking-widest text-white/50 hover:text-white transition-colors duration-300">VULNERABILITY RESEARCH</span>
+                <span class="font-heading font-bold text-xl md:text-2xl tracking-widest text-white/50 hover:text-white transition-colors duration-300">BUG BOUNTY</span>
+                <span class="font-heading font-bold text-xl md:text-2xl tracking-widest text-white/50 hover:text-white transition-colors duration-300">THREAT DETECTION</span>
+                <!-- Set 4 -->
+                <span class="font-heading font-bold text-xl md:text-2xl tracking-widest text-white/50 hover:text-white transition-colors duration-300">ATTACK SURFACE MANAGEMENT</span>
+                <span class="font-heading font-bold text-xl md:text-2xl tracking-widest text-white/50 hover:text-white transition-colors duration-300">DARK WEB MONITORING</span>
+                <span class="font-heading font-bold text-xl md:text-2xl tracking-widest text-white/50 hover:text-white transition-colors duration-300">VULNERABILITY RESEARCH</span>
+                <span class="font-heading font-bold text-xl md:text-2xl tracking-widest text-white/50 hover:text-white transition-colors duration-300">BUG BOUNTY</span>
+                <span class="font-heading font-bold text-xl md:text-2xl tracking-widest text-white/50 hover:text-white transition-colors duration-300">THREAT DETECTION</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. TROJSEC -->
+    <div id="brand" class="border-t border-white/10 relative overflow-hidden">
+        <div class="py-10 md:py-14 text-center relative z-10">
+            <p class="font-heading font-bold text-[clamp(32px,6.5vw,110px)] leading-none tracking-tighter select-none">
+                <span class="brand-name-dark">Troj</span><span class="brand-name-force">SEC</span>
+            </p>
+        </div>
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none" style="z-index: 0;">
+            <div class="marquee-track flex items-center gap-12 whitespace-nowrap py-4" style="width: max-content;">
+                <span class="text-sm font-heading font-bold text-white/15 tracking-widest uppercase flex items-center gap-3"><i class="fa-solid fa-eye text-white/10"></i>DARK WEB INTELLIGENCE</span>
+                <span class="text-white/10">◆</span>
+                <span class="text-sm font-heading font-bold text-white/15 tracking-widest uppercase flex items-center gap-3"><i class="fa-solid fa-bug-slash text-white/10"></i>PENETRATION TESTING</span>
+                <span class="text-white/10">◆</span>
+                <span class="text-sm font-heading font-bold text-white/15 tracking-widest uppercase flex items-center gap-3"><i class="fa-solid fa-triangle-exclamation text-white/10"></i>THREAT RESPONSE & ANALYSIS</span>
+                <span class="text-white/10">◆</span>
+                <span class="text-sm font-heading font-bold text-white/15 tracking-widest uppercase flex items-center gap-3"><i class="fa-solid fa-key text-white/10"></i>CREDENTIAL LEAK PROTECTION</span>
+                <span class="text-white/10">◆</span>
+                <span class="text-sm font-heading font-bold text-white/15 tracking-widest uppercase flex items-center gap-3"><i class="fa-solid fa-user-secret text-white/10"></i>SOCIAL ENGINEERING ASSESSMENT</span>
+                <span class="text-white/10">◆</span>
+                <span class="text-sm font-heading font-bold text-white/15 tracking-widest uppercase flex items-center gap-3"><i class="fa-solid fa-desktop text-white/10"></i>EDR ASSESSMENT</span>
+                <span class="text-white/10">◆</span>
+                <span class="text-sm font-heading font-bold text-white/15 tracking-widest uppercase flex items-center gap-3"><i class="fa-solid fa-crosshairs text-white/10"></i>THREAT EXPOSURE MANAGEMENT</span>
+                <span class="text-white/10">◆</span>
+                <span class="text-sm font-heading font-bold text-white/15 tracking-widest uppercase flex items-center gap-3"><i class="fa-solid fa-satellite-dish text-white/10"></i>ATTACK SURFACE MANAGEMENT</span>
+                <span class="text-white/10">◆</span>
+                <span class="text-sm font-heading font-bold text-white/15 tracking-widest uppercase flex items-center gap-3"><i class="fa-solid fa-eye text-white/10"></i>DARK WEB INTELLIGENCE</span>
+                <span class="text-white/10">◆</span>
+                <span class="text-sm font-heading font-bold text-white/15 tracking-widest uppercase flex items-center gap-3"><i class="fa-solid fa-bug-slash text-white/10"></i>PENETRATION TESTING</span>
+                <span class="text-white/10">◆</span>
+                <span class="text-sm font-heading font-bold text-white/15 tracking-widest uppercase flex items-center gap-3"><i class="fa-solid fa-triangle-exclamation text-white/10"></i>THREAT RESPONSE & ANALYSIS</span>
+                <span class="text-white/10">◆</span>
+                <span class="text-sm font-heading font-bold text-white/15 tracking-widest uppercase flex items-center gap-3"><i class="fa-solid fa-key text-white/10"></i>CREDENTIAL LEAK PROTECTION</span>
+                <span class="text-white/10">◆</span>
+                <span class="text-sm font-heading font-bold text-white/15 tracking-widest uppercase flex items-center gap-3"><i class="fa-solid fa-user-secret text-white/10"></i>SOCIAL ENGINEERING ASSESSMENT</span>
+                <span class="text-white/10">◆</span>
+                <span class="text-sm font-heading font-bold text-white/15 tracking-widest uppercase flex items-center gap-3"><i class="fa-solid fa-desktop text-white/10"></i>EDR ASSESSMENT</span>
+                <span class="text-white/10">◆</span>
+                <span class="text-sm font-heading font-bold text-white/15 tracking-widest uppercase flex items-center gap-3"><i class="fa-solid fa-crosshairs text-white/10"></i>THREAT EXPOSURE MANAGEMENT</span>
+                <span class="text-white/10">◆</span>
+                <span class="text-sm font-heading font-bold text-white/15 tracking-widest uppercase flex items-center gap-3"><i class="fa-solid fa-satellite-dish text-white/10"></i>ATTACK SURFACE MANAGEMENT</span>
+                <span class="text-white/10">◆</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. SERVICES -->
+    <section id="services" class="py-12 md:py-16 relative border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="reveal max-w-3xl mb-16 md:mb-20">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-1.5 h-1.5 bg-white/50 rounded-sm"></div>
+                    <span class="text-sm text-white/40 tracking-widest uppercase font-body">Our Services</span>
+                </div>
+                <h2 class="font-heading font-bold text-4xl md:text-5xl lg:text-6xl tracking-tight leading-[1.05] mb-6">
+                    Where I Can Help
+                </h2>
+                <p class="text-lg text-white/40 font-light leading-relaxed">
+                    Offensive-minded research applied to the exposure that actually matters — not a generic scan report.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="reveal card-shine darkweb-card group p-6 sm:p-8 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-purple-900/30 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 group-hover:bg-purple-900/10 group-hover:border-purple-900/20 transition-colors duration-500">
+                        <i class="fa-solid fa-eye text-xl text-white/60 group-hover:text-purple-300/60 transition-colors duration-500"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl mb-3 group-hover:text-purple-300/60 transition-colors duration-500">Dark Web Intelligence</h3>
+                    <p class="text-white/40 font-light leading-relaxed text-[15px] mb-6">Tracking mentions, leaked data, and chatter across forums and paste sites tied to your organization, so exposure gets caught before it's exploited.</p>
+                    <a class='inline-flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors duration-300' href='dark-web-intelligence.html'>
+                        Learn more <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <div class="reveal card-shine pentest-card group p-6 sm:p-8 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-red-900/30 transition-all duration-500" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 group-hover:bg-red-900/10 group-hover:border-red-900/20 transition-colors duration-500">
+                        <i class="fa-solid fa-bug-slash text-xl text-white/60 group-hover:text-red-300/60 transition-colors duration-500"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl mb-3 group-hover:text-red-300/60 transition-colors duration-500">Penetration Testing</h3>
+                    <p class="text-white/40 font-light leading-relaxed text-[15px] mb-6">Manual testing that mirrors how a real attacker would actually approach your systems — not a checklist run through a scanner.</p>
+                    <a class='inline-flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors duration-300' href='penetration-testing.html'>
+                        Learn more <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <div class="reveal card-shine glow-hover group p-6 sm:p-8 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/20 transition-all duration-500" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 group-hover:bg-white/10 transition-colors duration-500">
+                        <i class="fa-solid fa-triangle-exclamation text-xl text-white/60"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl mb-3">Threat Response & Analysis</h3>
+                    <p class="text-white/40 font-light leading-relaxed text-[15px] mb-6">Structured incident investigation — working the root cause and the timeline, not just patching the symptom you noticed first.</p>
+                    <a class='inline-flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors duration-300' href='threat-response.html'>
+                        Learn more <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <div class="reveal card-shine credential-card group p-6 sm:p-8 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-slate-400/40 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 group-hover:bg-slate-400/10 group-hover:border-slate-400/30 transition-colors duration-500">
+                        <i class="fa-solid fa-key text-xl text-white/60 group-hover:text-slate-300 transition-colors duration-500"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl mb-3 group-hover:text-slate-300 transition-colors duration-500">Credential Leak Protection</h3>
+                    <p class="text-white/40 font-light leading-relaxed text-[15px] mb-6">Monitoring breach corpora and stealer-log sources for your domain's credentials, with clear, prioritized guidance on what to reset first.</p>
+                    <a class='inline-flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors duration-300' href='credential-leak-protection.html'>
+                        Learn more <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <div class="reveal card-shine social-card group p-6 sm:p-8 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-amber-900/30 transition-all duration-500" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 group-hover:bg-amber-900/10 group-hover:border-amber-900/20 transition-colors duration-500">
+                        <i class="fa-solid fa-user-secret text-xl text-white/60 group-hover:text-amber-300/60 transition-colors duration-500"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl mb-3 group-hover:text-amber-300/60 transition-colors duration-500">Social Engineering Assessment</h3>
+                    <p class="text-white/40 font-light leading-relaxed text-[15px] mb-6">Realistic phishing and pretext scenarios that test how your people and processes hold up, not just your firewall rules.</p>
+                    <a class='inline-flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors duration-300' href='social-engineering.html'>
+                        Learn more <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <div class="reveal card-shine edr-card group p-6 sm:p-8 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-teal-700/30 transition-all duration-500" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 group-hover:bg-teal-800/10 group-hover:border-teal-700/20 transition-colors duration-500">
+                        <i class="fa-solid fa-desktop text-xl text-white/60 group-hover:text-teal-300/60 transition-colors duration-500"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl mb-3 group-hover:text-teal-300/60 transition-colors duration-500">EDR Assessment</h3>
+                    <p class="text-white/40 font-light leading-relaxed text-[15px] mb-6">Running known attacker techniques against your actual EDR deployment to see what really gets flagged, and what quietly slips through.</p>
+                    <a class='inline-flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors duration-300' href='edr-assessment.html'>
+                        Learn more <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3.5 THE OPERATORS -->
+    <section id="operators" class="py-12 md:py-20 lg:py-28 relative border-t border-white/10 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Header -->
+            <div class="reveal flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-14 md:mb-20">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-1.5 h-1.5 bg-white/50 rounded-sm"></div>
+                        <span class="text-sm text-white/40 tracking-widest uppercase font-body">The Operators</span>
+                    </div>
+                    <h2 class="font-heading font-bold text-3xl md:text-4xl tracking-tight">Built by One Person, On Purpose</h2>
+                </div>
+                <a class='inline-flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors duration-300 shrink-0' href='team.html'>
+                    Meet the Team <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+
+            <!-- Editorial split: collage + credentials list -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+
+                <!-- LEFT: Certifications collage -->
+                <div class="reveal lg:col-span-5 order-2 lg:order-1">
+                    <div class="relative">
+                        <div class="absolute -inset-8 bg-white/[0.02] rounded-3xl blur-2xl pointer-events-none"></div>
+                        <img src="trojsec-mark-white.svg" alt="TrojSEC mark" class="relative w-full max-w-[280px] mx-auto block rounded-2xl">
+                    </div>
+                    <p class="mt-6 text-center text-[11px] text-white/30 tracking-[0.25em] uppercase font-body">One Operator, No Handoffs</p>
+                </div>
+
+                <!-- RIGHT: Editorial stats list -->
+                <div class="reveal lg:col-span-7 order-1 lg:order-2">
+                    <div class="divide-y divide-white/10 border-y border-white/10">
+
+                        <div class="grid grid-cols-12 sm:grid-cols-12 items-baseline gap-3 sm:gap-5 py-7">
+                            <div class="col-span-4 sm:col-span-3 flex items-baseline">
+                                <span class="font-heading font-light text-4xl sm:text-5xl md:text-[64px] tracking-tight tabular-nums leading-none">3</span>
+                            </div>
+                            <div class="col-span-8 sm:col-span-9">
+                                <h3 class="font-heading font-semibold text-[15px] mb-1 tracking-tight">Bug Bounty Platforms</h3>
+                                <p class="text-white/40 text-sm font-light leading-relaxed">Active on HackerOne, Bugcrowd, and Intigriti — hunting real vulnerabilities, not staged ones.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 sm:grid-cols-12 items-baseline gap-3 sm:gap-5 py-7">
+                            <div class="col-span-4 sm:col-span-3 flex items-baseline">
+                                <span class="font-heading font-light text-3xl sm:text-4xl md:text-5xl tracking-tight leading-none">LIVE</span>
+                            </div>
+                            <div class="col-span-8 sm:col-span-9">
+                                <h3 class="font-heading font-semibold text-[15px] mb-1 tracking-tight">Vulnerability Research</h3>
+                                <p class="text-white/40 text-sm font-light leading-relaxed">Ongoing, hands-on research across web applications — not a shelved credential.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 sm:grid-cols-12 items-baseline gap-3 sm:gap-5 py-7">
+                            <div class="col-span-4 sm:col-span-3">
+                                <span class="font-heading font-light text-2xl sm:text-3xl md:text-4xl tracking-tight leading-none">IN PROGRESS</span>
+                            </div>
+                            <div class="col-span-8 sm:col-span-9">
+                                <h3 class="font-heading font-semibold text-[15px] mb-1 tracking-tight">Certifications</h3>
+                                <p class="text-white/40 text-sm font-light leading-relaxed">Currently working toward OSCP and Microsoft SC-200 alongside daily practice.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 sm:grid-cols-12 items-baseline gap-3 sm:gap-5 py-7">
+                            <div class="col-span-4 sm:col-span-3">
+                                <span class="font-heading font-light text-4xl sm:text-5xl md:text-[64px] tracking-tight tabular-nums leading-none">7</span>
+                            </div>
+                            <div class="col-span-8 sm:col-span-9">
+                                <h3 class="font-heading font-semibold text-[15px] mb-1 tracking-tight">CTF Domains</h3>
+                                <p class="text-white/40 text-sm font-light leading-relaxed">Competing solo across Web, Web3, Machine, Reverse, Forensics, OSINT, and Mobile.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3.6 ENGAGEMENT MODEL -->
+    <section class="py-12 md:py-20 lg:py-28 relative border-t border-white/10 overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-white/[0.02] rounded-full blur-[160px] pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div class="reveal max-w-3xl mb-14 md:mb-16">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-1.5 h-1.5 bg-white/50 rounded-sm"></div>
+                    <span class="text-sm text-white/40 tracking-widest uppercase font-body">Engagement Model</span>
+                </div>
+                <h2 class="font-heading font-semibold text-3xl md:text-[44px] tracking-tight leading-[1.05] mb-6">One Person, End to End.</h2>
+                <p class="text-lg text-white/50 font-light leading-relaxed">The operator who scopes your engagement is the operator who runs it, writes the report, and stays on the line for the retest. No handoffs between sales and delivery, no junior tiers, no rotating account managers.</p>
+            </div>
+
+            <div class="reveal grid grid-cols-1 lg:grid-cols-2 gap-5 gap-6 lg:gap-8">
+                <!-- Industry standard column -->
+                <div class="p-8 rounded-2xl border border-white/10 bg-white/[0.015]">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center">
+                            <i class="fa-solid fa-building text-white/40 text-sm"></i>
+                        </div>
+                        <span class="text-xs text-white/40 tracking-widest uppercase font-body font-bold">Industry Standard</span>
+                    </div>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex gap-3"><i class="fa-solid fa-xmark text-white/30 mt-0.5 w-4"></i><span class="text-white/45 font-light leading-relaxed">Senior partners scope and pitch, junior consultants execute the work.</span></li>
+                        <li class="flex gap-3"><i class="fa-solid fa-xmark text-white/30 mt-0.5 w-4"></i><span class="text-white/45 font-light leading-relaxed">Templated methodology applied uniformly across engagements.</span></li>
+                        <li class="flex gap-3"><i class="fa-solid fa-xmark text-white/30 mt-0.5 w-4"></i><span class="text-white/45 font-light leading-relaxed">Multi-month timelines with formal phase gates and tier handoffs.</span></li>
+                        <li class="flex gap-3"><i class="fa-solid fa-xmark text-white/30 mt-0.5 w-4"></i><span class="text-white/45 font-light leading-relaxed">Engagement closes at delivery, retest priced as a new statement of work.</span></li>
+                        <li class="flex gap-3"><i class="fa-solid fa-xmark text-white/30 mt-0.5 w-4"></i><span class="text-white/45 font-light leading-relaxed">Sales, scoping, and delivery teams operate as separate functions.</span></li>
+                    </ul>
+                </div>
+
+                <!-- TrojSEC column -->
+                <div class="p-8 rounded-2xl border border-white/20 bg-white/[0.04] relative">
+                    <div class="absolute -top-3 -right-3 px-3 py-1 rounded-full bg-white text-black text-[10px] font-heading font-bold tracking-widest uppercase">TrojSEC</div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-9 h-9 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center">
+                            <i class="fa-solid fa-bullseye text-white text-sm"></i>
+                        </div>
+                        <span class="text-xs text-white tracking-widest uppercase font-body font-bold">Independent Operator Model</span>
+                    </div>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-white mt-0.5 w-4"></i><span class="text-white/80 font-light leading-relaxed">The person who scopes your engagement is the same person who runs it, end to end.</span></li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-white mt-0.5 w-4"></i><span class="text-white/80 font-light leading-relaxed">Methodology built from current adversary TTPs and recent threat intel.</span></li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-white mt-0.5 w-4"></i><span class="text-white/80 font-light leading-relaxed">Time-boxed engagements with weekly checkpoint calls and a clear close date.</span></li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-white mt-0.5 w-4"></i><span class="text-white/80 font-light leading-relaxed">Free retest included. Direct line to your operator through remediation.</span></li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-white mt-0.5 w-4"></i><span class="text-white/80 font-light leading-relaxed">Same person on the proposal, the engagement, the report, and the retest.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SOLUTIONS -->
+    <section id="solutions" class="py-12 md:py-16 relative border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-1.5 h-1.5 bg-white/50 rounded-sm"></div>
+                        <span class="text-sm text-white/40 tracking-widest uppercase font-body">Our Solutions</span>
+                    </div>
+                    <h2 class="font-heading font-bold text-4xl md:text-5xl tracking-tight leading-[1.05] mb-8">
+                        See It. Track It.<br>Close It.
+                    </h2>
+
+                    <div class="space-y-6">
+                        <div class="group flex gap-5 cursor-default p-5 rounded-xl border border-white/5 bg-white/[0.01] hover:border-white/15 hover:bg-white/[0.03] transition-all duration-500">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center group-hover:border-white/20 transition-all duration-500">
+                                <i class="fa-solid fa-crosshairs text-lg text-white/40 group-hover:text-white/70 transition-colors duration-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-lg mb-1.5">Threat Exposure Management</h3>
+                                <p class="text-white/40 font-light leading-relaxed text-[15px]">Ranking what to fix first by what's actually exploitable in your environment, not just a raw CVSS number.</p>
+                            </div>
+                        </div>
+                        <div class="group flex gap-5 cursor-default p-5 rounded-xl border border-white/5 bg-white/[0.01] hover:border-white/15 hover:bg-white/[0.03] transition-all duration-500">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center group-hover:border-white/20 transition-all duration-500">
+                                <i class="fa-solid fa-satellite-dish text-lg text-white/40 group-hover:text-white/70 transition-colors duration-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-lg mb-1.5">Attack Surface Management</h3>
+                                <p class="text-white/40 font-light leading-relaxed text-[15px]">Ongoing mapping of your domains, subdomains, and exposed services — built to catch shadow IT before someone else does.</p>
+                            </div>
+                        </div>
+                        <div class="group flex gap-5 cursor-default p-5 rounded-xl border border-white/5 bg-white/[0.01] hover:border-white/15 hover:bg-white/[0.03] transition-all duration-500">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center group-hover:border-white/20 transition-all duration-500">
+                                <i class="fa-solid fa-bug text-lg text-white/40 group-hover:text-white/70 transition-colors duration-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-lg mb-1.5">Pentest Workspace</h3>
+                                <p class="text-white/40 font-light leading-relaxed text-[15px]">Findings, retest status, and remediation tracked in one place, correlated against your actual attack surface — not a PDF that goes stale.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal hidden md:block relative">
+                    <div class="dashboard-mock relative rounded-2xl border border-white/[0.08] overflow-hidden" style="aspect-ratio: 4/3;">
+                        <div class="absolute inset-0 bg-[#0a0a0a]"></div>
+
+                        <div class="absolute inset-0" style="filter: blur(4px); -webkit-filter: blur(4px); transform: scale(1.02);">
+                            <div class="absolute left-0 top-0 bottom-0 w-[52px] bg-gradient-to-b from-[#111] to-[#0c0c0c] border-r border-white/[0.06] flex flex-col items-center py-3 gap-4">
+                                <div class="w-7 h-7 rounded-lg bg-white/[0.12]"></div>
+                                <div class="w-7 h-1.5 rounded bg-white/[0.06]"></div>
+                                <div class="w-7 h-1.5 rounded bg-white/[0.06]"></div>
+                                <div class="w-7 h-1.5 rounded bg-white/[0.06]"></div>
+                                <div class="w-7 h-1.5 rounded bg-white/[0.06]"></div>
+                                <div class="mt-auto w-7 h-1.5 rounded bg-white/[0.04]"></div>
+                            </div>
+
+                            <div class="absolute left-[52px] right-0 top-0 h-[42px] bg-gradient-to-r from-[#0e0e0e] to-[#0b0b0b] border-b border-white/[0.06] flex items-center px-4 gap-3">
+                                <div class="px-3 py-1 rounded bg-white/[0.1]"></div>
+                                <div class="px-3 py-1 rounded bg-white/[0.04]"></div>
+                                <div class="px-3 py-1 rounded bg-white/[0.04]"></div>
+                                <div class="ml-auto flex items-center gap-2">
+                                    <div class="w-2 h-2 rounded-full bg-white/30 dash-pulse"></div>
+                                    <div class="w-14 h-2 rounded bg-white/[0.06]"></div>
+                                </div>
+                            </div>
+
+                            <div class="absolute left-[52px] right-0 top-[42px] bottom-0 p-3 flex flex-col gap-2.5">
+                                <div class="grid grid-cols-4 gap-2">
+                                    <div class="rounded-lg bg-gradient-to-b from-white/[0.07] to-white/[0.02] border border-white/[0.05] p-2.5">
+                                        <div class="w-8 h-1.5 rounded bg-white/[0.08] mb-1.5"></div>
+                                        <svg viewBox="0 0 80 24" class="w-full h-5">
+                                            <polyline points="0,20 12,16 24,18 36,10 48,12 60,6 72,8 80,4" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="chart-line-anim"/>
+                                        </svg>
+                                    </div>
+                                    <div class="rounded-lg bg-gradient-to-b from-white/[0.05] to-white/[0.015] border border-white/[0.04] p-2.5">
+                                        <div class="w-6 h-1.5 rounded bg-white/[0.06] mb-1.5"></div>
+                                        <svg viewBox="0 0 80 24" class="w-full h-5">
+                                            <polyline points="0,18 14,14 28,16 42,8 56,12 70,6 80,10" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </div>
+                                    <div class="rounded-lg bg-gradient-to-b from-white/[0.06] to-white/[0.02] border border-white/[0.04] p-2.5">
+                                        <div class="w-10 h-1.5 rounded bg-white/[0.07] mb-1.5"></div>
+                                        <svg viewBox="0 0 80 24" class="w-full h-5">
+                                            <polyline points="0,16 10,18 20,12 30,14 40,8 50,10 60,4 70,6 80,2" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </div>
+                                    <div class="rounded-lg bg-gradient-to-b from-white/[0.04] to-white/[0.01] border border-white/[0.04] p-2.5">
+                                        <div class="w-7 h-1.5 rounded bg-white/[0.06] mb-1.5"></div>
+                                        <svg viewBox="0 0 80 24" class="w-full h-5">
+                                            <polyline points="0,14 16,16 32,10 48,14 64,8 80,6" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-2 flex-1 min-h-0">
+                                    <div class="flex-[3] rounded-lg bg-gradient-to-br from-white/[0.04] via-white/[0.025] to-white/[0.01] border border-white/[0.05] p-3 flex flex-col">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <div class="w-20 h-2 rounded bg-white/[0.08]"></div>
+                                            <div class="flex gap-2">
+                                                <div class="w-8 h-2 rounded bg-white/[0.05]"></div>
+                                                <div class="w-8 h-2 rounded bg-white/[0.05]"></div>
+                                            </div>
+                                        </div>
+                                        <div class="flex-1 relative">
+                                            <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none">
+                                                <line x1="0" y1="20%" x2="100%" y2="20%" stroke="rgba(255,255,255,0.04)" stroke-width="0.5"/>
+                                                <line x1="0" y1="40%" x2="100%" y2="40%" stroke="rgba(255,255,255,0.04)" stroke-width="0.5"/>
+                                                <line x1="0" y1="60%" x2="100%" y2="60%" stroke="rgba(255,255,255,0.04)" stroke-width="0.5"/>
+                                                <line x1="0" y1="80%" x2="100%" y2="80%" stroke="rgba(255,255,255,0.04)" stroke-width="0.5"/>
+                                            </svg>
+                                            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 400 150" preserveAspectRatio="none">
+                                                <defs>
+                                                    <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                                                        <stop offset="0%" stop-color="rgba(255,255,255,0.12)"/>
+                                                        <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                                                    </linearGradient>
+                                                    <linearGradient id="areaGrad2" x1="0" y1="0" x2="0" y2="1">
+                                                        <stop offset="0%" stop-color="rgba(255,255,255,0.05)"/>
+                                                        <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                                                    </linearGradient>
+                                                </defs>
+                                                <path d="M0,120 C40,110 80,100 120,105 C160,110 200,80 240,70 C280,60 320,75 360,55 L400,50 L400,150 L0,150 Z" fill="url(#areaGrad2)"/>
+                                                <polyline points="0,120 40,110 80,100 120,105 160,110 200,80 240,70 280,60 320,75 360,55 400,50" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1" stroke-linecap="round"/>
+                                                <path d="M0,130 C50,125 100,110 150,95 C200,80 250,90 300,60 C350,35 380,40 400,30 L400,150 L0,150 Z" fill="url(#areaGrad)"/>
+                                                <polyline points="0,130 50,125 100,110 150,95 200,80 250,90 300,60 350,35 380,40 400,30" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chart-line-anim"/>
+                                                <circle cx="200" cy="80" r="3" fill="#0a0a0a" stroke="white" stroke-width="1.5"/>
+                                                <circle cx="300" cy="60" r="3" fill="#0a0a0a" stroke="white" stroke-width="1.5"/>
+                                                <circle cx="400" cy="30" r="3" fill="white" stroke="white" stroke-width="1.5"/>
+                                            </svg>
+                                        </div>
+                                        <div class="flex justify-between mt-1.5">
+                                            <div class="w-5 h-1 rounded bg-white/[0.06]"></div>
+                                            <div class="w-5 h-1 rounded bg-white/[0.06]"></div>
+                                            <div class="w-5 h-1 rounded bg-white/[0.06]"></div>
+                                            <div class="w-5 h-1 rounded bg-white/[0.06]"></div>
+                                            <div class="w-5 h-1 rounded bg-white/[0.06]"></div>
+                                            <div class="w-5 h-1 rounded bg-white/[0.06]"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex-[1.2] flex flex-col gap-2">
+                                        <div class="flex-[1] rounded-lg bg-gradient-to-b from-white/[0.04] to-white/[0.01] border border-white/[0.05] p-2.5 flex items-center justify-center relative">
+                                            <svg viewBox="0 0 100 100" class="w-full max-w-[100px]">
+                                                <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="6"/>
+                                                <circle cx="50" cy="50" r="38" fill="none" stroke="white" stroke-width="6" stroke-dasharray="165 239" stroke-linecap="round" transform="rotate(-90 50 50)" opacity="0.9"/>
+                                                <circle cx="50" cy="50" r="28" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="5"/>
+                                                <circle cx="50" cy="50" r="28" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="5" stroke-dasharray="88 176" stroke-linecap="round" transform="rotate(-90 50 50)"/>
+                                                <text x="50" y="48" text-anchor="middle" fill="white" font-size="14" font-family="Space Grotesk" font-weight="700">69</text>
+                                                <text x="50" y="60" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-size="5" font-family="Manrope">SCORE</text>
+                                            </svg>
+                                        </div>
+
+                                        <div class="flex-[1] rounded-lg bg-gradient-to-b from-white/[0.04] to-white/[0.01] border border-white/[0.05] p-2.5 flex flex-col">
+                                            <div class="w-12 h-1.5 rounded bg-white/[0.07] mb-2"></div>
+                                            <div class="flex-1 flex items-end gap-[3px]">
+                                                <div class="flex-1 rounded-t bg-white/20 bar-anim" style="height:40%; animation-delay:0.1s"></div>
+                                                <div class="flex-1 rounded-t bg-white/30 bar-anim" style="height:65%; animation-delay:0.2s"></div>
+                                                <div class="flex-1 rounded-t bg-white/15 bar-anim" style="height:35%; animation-delay:0.3s"></div>
+                                                <div class="flex-1 rounded-t bg-white/50 bar-anim" style="height:90%; animation-delay:0.4s"></div>
+                                                <div class="flex-1 rounded-t bg-white/25 bar-anim" style="height:50%; animation-delay:0.5s"></div>
+                                                <div class="flex-1 rounded-t bg-white/70 bar-anim" style="height:100%; animation-delay:0.6s"></div>
+                                                <div class="flex-1 rounded-t bg-white/35 bar-anim" style="height:55%; animation-delay:0.7s"></div>
+                                                <div class="flex-1 rounded-t bg-white/40 bar-anim" style="height:70%; animation-delay:0.8s"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-2 h-[22%]">
+                                    <div class="flex-[1.5] rounded-lg bg-gradient-to-r from-white/[0.03] to-white/[0.015] border border-white/[0.04] p-2.5">
+                                        <div class="w-16 h-1.5 rounded bg-white/[0.07] mb-2"></div>
+                                        <div class="grid grid-cols-7 gap-[2px] flex-1">
+                                            <div class="rounded-sm bg-white/[0.03]"></div>
+                                            <div class="rounded-sm bg-white/[0.08]"></div>
+                                            <div class="rounded-sm bg-white/[0.15]"></div>
+                                            <div class="rounded-sm bg-white/[0.05]"></div>
+                                            <div class="rounded-sm bg-white/[0.25]"></div>
+                                            <div class="rounded-sm bg-white/[0.10]"></div>
+                                            <div class="rounded-sm bg-white/[0.03]"></div>
+                                            <div class="rounded-sm bg-white/[0.12]"></div>
+                                            <div class="rounded-sm bg-white/[0.30]"></div>
+                                            <div class="rounded-sm bg-white/[0.50]"></div>
+                                            <div class="rounded-sm bg-white/[0.20]"></div>
+                                            <div class="rounded-sm bg-white/[0.08]"></div>
+                                            <div class="rounded-sm bg-white/[0.15]"></div>
+                                            <div class="rounded-sm bg-white/[0.05]"></div>
+                                            <div class="rounded-sm bg-white/[0.06]"></div>
+                                            <div class="rounded-sm bg-white/[0.18]"></div>
+                                            <div class="rounded-sm bg-white/[0.35]"></div>
+                                            <div class="rounded-sm bg-white/[0.60]"></div>
+                                            <div class="rounded-sm bg-white/[0.40]"></div>
+                                            <div class="rounded-sm bg-white/[0.12]"></div>
+                                            <div class="rounded-sm bg-white/[0.08]"></div>
+                                            <div class="rounded-sm bg-white/[0.04]"></div>
+                                            <div class="rounded-sm bg-white/[0.10]"></div>
+                                            <div class="rounded-sm bg-white/[0.22]"></div>
+                                            <div class="rounded-sm bg-white/[0.45]"></div>
+                                            <div class="rounded-sm bg-white/[0.30]"></div>
+                                            <div class="rounded-sm bg-white/[0.15]"></div>
+                                            <div class="rounded-sm bg-white/[0.07]"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex-[1] rounded-lg bg-gradient-to-b from-white/[0.03] to-white/[0.01] border border-white/[0.04] p-2.5 flex flex-col">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <div class="w-14 h-1.5 rounded bg-white/[0.07]"></div>
+                                            <div class="w-2 h-2 rounded-full bg-white/40 dash-pulse"></div>
+                                        </div>
+                                        <div class="space-y-[5px] flex-1">
+                                            <div class="flex items-center gap-1.5">
+                                                <div class="w-1 h-1 rounded-full bg-white/60"></div>
+                                                <div class="flex-1 h-1.5 rounded-full bg-gradient-to-r from-white/15 to-transparent"></div>
+                                                <div class="w-5 h-1.5 rounded bg-white/[0.08]"></div>
+                                            </div>
+                                            <div class="flex items-center gap-1.5">
+                                                <div class="w-1 h-1 rounded-full bg-white/40"></div>
+                                                <div class="flex-1 h-1.5 rounded-full bg-gradient-to-r from-white/10 to-transparent"></div>
+                                                <div class="w-5 h-1.5 rounded bg-white/[0.08]"></div>
+                                            </div>
+                                            <div class="flex items-center gap-1.5">
+                                                <div class="w-1 h-1 rounded-full bg-white/80"></div>
+                                                <div class="flex-1 h-1.5 rounded-full bg-gradient-to-r from-white/20 to-transparent"></div>
+                                                <div class="w-5 h-1.5 rounded bg-white/[0.08]"></div>
+                                            </div>
+                                            <div class="flex items-center gap-1.5">
+                                                <div class="w-1 h-1 rounded-full bg-white/30"></div>
+                                                <div class="flex-1 h-1.5 rounded-full bg-gradient-to-r from-white/8 to-transparent"></div>
+                                                <div class="w-5 h-1.5 rounded bg-white/[0.08]"></div>
+                                            </div>
+                                            <div class="flex items-center gap-1.5">
+                                                <div class="w-1 h-1 rounded-full bg-white/50"></div>
+                                                <div class="flex-1 h-1.5 rounded-full bg-gradient-to-r from-white/12 to-transparent"></div>
+                                                <div class="w-5 h-1.5 rounded bg-white/[0.08]"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="absolute left-[52px] right-0 top-[42px] bottom-0 pointer-events-none overflow-hidden">
+                            <div class="dash-scan absolute top-0 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-white/[0.08] to-transparent"></div>
+                        </div>
+
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#030303] via-transparent to-[#030303]/30 pointer-events-none rounded-2xl"></div>
+                        <div class="absolute inset-0 bg-gradient-to-r from-[#030303]/50 to-transparent pointer-events-none rounded-2xl"></div>
+                        <div class="absolute inset-0 rounded-2xl pointer-events-none" style="box-shadow: inset 0 0 60px rgba(255,255,255,0.02);"></div>
+                    </div>
+
+                    <div class="absolute -top-4 -right-4 px-4 py-3 rounded-xl bg-black border border-white/15 backdrop-blur-sm hidden md:block z-10">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
+                                <i class="fa-solid fa-chart-line text-sm text-white"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-medium">Exposure</p>
+                                <p class="text-xs text-white/40">Managed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal md:hidden rounded-2xl border border-white/[0.08] bg-[#0a0a0a] p-8 text-center">
+                    <i class="fa-solid fa-chart-line text-2xl text-white/15 mb-4"></i>
+                    <p class="text-white/30 text-sm font-light">Solutions dashboard — view on a larger screen for the full interactive experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER -->
+    <footer class="border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-16">
+                <div class="lg:col-span-1">
+                    <a href="#" class="flex items-center gap-3 mb-6">
+                        <img src="trojsec-mark-white.svg" alt="TROJSEC Logo" class="h-10 w-auto object-contain">
+                        <div class="flex flex-col">
+                            <span class="brand-name"><span class="brand-dark">Troj</span><span class="brand-force">SEC</span></span>
+                            <span class="brand-tagline">Security Research</span>
+                        </div>
+                    </a>
+                    <p class="text-sm text-white/30 font-light leading-relaxed mb-5">Independent offensive security research — attack surface mapping, dark web exposure tracking, and hands-on vulnerability testing.</p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-11 h-11 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center hover:border-white/30 hover:bg-white/10 transition-all duration-300">
+                            <i class="fa-brands fa-x-twitter text-sm text-white/50"></i>
+                        </a>
+                        <a href="#" class="w-11 h-11 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center hover:border-white/30 hover:bg-white/10 transition-all duration-300">
+                            <i class="fa-brands fa-linkedin-in text-sm text-white/50"></i>
+                        </a>
+                        <a href="#" class="w-11 h-11 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center hover:border-white/30 hover:bg-white/10 transition-all duration-300">
+                            <i class="fa-brands fa-github text-sm text-white/50"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-sm tracking-wider uppercase text-white/60 mb-6">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='dark-web-intelligence.html'>Dark Web Intelligence</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='penetration-testing.html'>Penetration Testing</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='threat-response.html'>Threat Response & Analysis</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='credential-leak-protection.html'>Credential Leak Protection</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='social-engineering.html'>Social Engineering Assessment</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='edr-assessment.html'>EDR Assessment</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-sm tracking-wider uppercase text-white/60 mb-6">Company</h4>
+                    <ul class="space-y-3">
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='pricing.html'>Pricing</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='about.html'>About Us</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='team.html'>Our Team</a></li>
+                        <li><a href="#" class="text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1">Blog</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='contact.html'>Contact</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-white/10">
+                <p class="text-xs text-white/20">&copy; 2026 TrojSEC. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a class='text-xs text-white/20 hover:text-white/50 transition-colors py-2 px-1' href='privacy.html'>Privacy Policy</a>
+                    <a class='text-xs text-white/20 hover:text-white/50 transition-colors py-2 px-1' href='terms.html'>Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        let navbarSolid = false;
+        window.addEventListener('scroll', () => {
+            const shouldBeSolid = window.scrollY > 80;
+            if (shouldBeSolid !== navbarSolid) {
+                navbarSolid = shouldBeSolid;
+                if (shouldBeSolid) {
+                    navbar.style.background = 'rgba(3,3,3,0.85)';
+                    navbar.style.backdropFilter = 'blur(16px)';
+                    navbar.style.webkitBackdropFilter = 'blur(16px)';
+                    navbar.style.borderBottom = '1px solid rgba(255,255,255,0.06)';
+                } else {
+                    navbar.style.background = 'transparent';
+                    navbar.style.backdropFilter = 'none';
+                    navbar.style.webkitBackdropFilter = 'none';
+                    navbar.style.borderBottom = '1px solid transparent';
+                }
+            }
+        });
+
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const bar1 = document.getElementById('bar1');
+        const bar2 = document.getElementById('bar2');
+        const bar3 = document.getElementById('bar3');
+        let menuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('open');
+            if (menuOpen) {
+                bar1.style.transform = 'rotate(45deg) translate(4px, 4px)';
+                bar2.style.opacity = '0';
+                bar3.style.transform = 'rotate(-45deg) translate(4px, -4px)';
+                document.body.style.overflow = 'hidden';
+            } else {
+                closeMobileMenu();
+            }
+        });
+
+        function closeMobileMenu() {
+            menuOpen = false;
+            mobileMenu.classList.remove('open');
+            bar1.style.transform = '';
+            bar2.style.opacity = '1';
+            bar3.style.transform = '';
+            document.body.style.overflow = '';
+        }
+
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        const counters = document.querySelectorAll('.counter-value');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.getAttribute('data-target'));
+                    if (target && !el.dataset.counted) {
+                        el.dataset.counted = 'true';
+                        animateCounter(el, target);
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(c => counterObserver.observe(c));
+
+        function animateCounter(el, target) {
+            const duration = 2000;
+            const start = performance.now();
+            function update(now) {
+                const elapsed = now - start;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 4);
+                el.textContent = Math.round(eased * target);
+                if (progress < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        }
+
+        const contactForm = document.getElementById('contactForm');
+        const formSuccess = document.getElementById('formSuccess');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                contactForm.style.display = 'none';
+                formSuccess.classList.remove('hidden');
+                formSuccess.classList.add('visible');
+            });
+        }
+
+        document.querySelectorAll('select option').forEach(opt => {
+            opt.style.background = '#111';
+            opt.style.color = '#fff';
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        document.querySelectorAll('.pentest-card, .ir-card, .credential-card, .darkweb-card, .edr-card, .social-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
+                const y = ((e.clientY - rect.top) / rect.height * 100).toFixed(1);
+                card.style.setProperty('--mx', x + '%');
+                card.style.setProperty('--my', y + '%');
+            });
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('mousemove', (e) => {
+                const rect = link.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
+                const y = ((e.clientY - rect.top) / rect.height * 100).toFixed(1);
+                link.style.setProperty('--nav-mx', x + '%');
+                link.style.setProperty('--nav-my', y + '%');
+            });
+        });
+
+        // ============ Terminal: boot sequence + looping typewriter ============
+        (function initTerminal() {
+            const out = document.getElementById('terminal-content');
+            const cursor = document.getElementById('terminal-cursor');
+            if (!out) return;
+
+            const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+            const rand = (a, b) => a + Math.random() * (b - a);
+
+            // Append plain or styled HTML
+            const append = (html) => { out.insertAdjacentHTML('beforeend', html); };
+            const clear = () => { out.innerHTML = ''; };
+
+            // Type a string char-by-char into a span with given classes
+            async function type(text, cls = 'text-white/40', speed = 18) {
+                const span = document.createElement('span');
+                span.className = cls;
+                out.appendChild(span);
+                for (let i = 0; i < text.length; i++) {
+                    span.textContent += text[i];
+                    await sleep(rand(speed * 0.5, speed * 1.4));
+                }
+            }
+
+            // Print a line instantly (no typing)
+            function println(html = '') { append(html + '<br>'); }
+
+            // Animated progress bar
+            async function progress(label, segments = 14, delay = 70) {
+                const wrap = document.createElement('span');
+                wrap.className = 'text-white/30';
+                out.appendChild(wrap);
+                wrap.textContent = '[';
+                const bar = document.createElement('span');
+                wrap.appendChild(bar);
+                const tail = document.createElement('span');
+                wrap.appendChild(tail);
+                tail.textContent = ']'.padStart(segments - 0, ' ').slice(0, segments) + '] ' + label;
+                tail.textContent = '·'.repeat(segments) + '] ' + label;
+                for (let i = 0; i < segments; i++) {
+                    bar.textContent += '■';
+                    tail.textContent = '·'.repeat(segments - 1 - i) + '] ' + label;
+                    await sleep(delay);
+                }
+                append('<br>');
+            }
+
+            // ============ BOOT SEQUENCE ============
+            async function boot() {
+                await type('INITIALIZING TrojSEC OS v2.6.1', 'text-white/70', 22);
+                append('<br>');
+                await sleep(280);
+
+                const modules = [
+                    'auth.module',
+                    'recon.engine',
+                    'darkweb.intel',
+                    'evasion.suite',
+                    'threat.feed'
+                ];
+                for (const m of modules) {
+                    await type('  loading ' + m + '...', 'text-white/30', 10);
+                    await sleep(rand(180, 320));
+                    append(' <span class="text-white/80">[OK]</span><br>');
+                }
+                await sleep(220);
+                println('<span class="text-white">[READY]</span> awaiting operator input');
+                await sleep(800);
+                clear();
+            }
+
+            // ============ COMMAND CYCLES ============
+            const cycles = [
+                async () => {
+                    await type('$ ', 'text-white/60', 8);
+                    await type('TrojSEC recon --target acme.io --depth full', 'text-white/70', 28);
+                    append('<br>');
+                    await sleep(300);
+                    await progress('enumerating attack surface (247 assets)', 12, 60);
+                    await type('14 exposed services across 247 assets · 3 high severity', 'text-white/40', 14);
+                    append('<br>');
+                    await sleep(900);
+                },
+                async () => {
+                    await type('$ ', 'text-white/60', 8);
+                    await type('TrojSEC darkweb --domain acme.io --since 90d', 'text-white/70', 28);
+                    append('<br>');
+                    await sleep(300);
+                    await progress('querying 400+ underground sources', 14, 55);
+                    await type('2,847 leaked credentials · 12 channels · 4 actors tracked', 'text-white/40', 14);
+                    append('<br>');
+                    await sleep(900);
+                },
+                async () => {
+                    await type('$ ', 'text-white/60', 8);
+                    await type('TrojSEC edr --simulate attack.mitre.org/T1059', 'text-white/70', 28);
+                    append('<br>');
+                    await sleep(300);
+                    await progress('chaining ATT&amp;CK techniques (38/42)', 10, 75);
+                    await type('3 of 12 evasion paths bypassed detection · 4 alerts fired', 'text-white/40', 14);
+                    append('<br><br>');
+                    await sleep(400);
+                    await type('Threat Level: ', 'text-white/70', 16);
+                    await type('ELEVATED', 'text-white font-bold', 32);
+                    append('<br>');
+                    await sleep(1800);
+                }
+            ];
+
+            async function runLoop() {
+                while (true) {
+                    for (const c of cycles) {
+                        await c();
+                    }
+                    await sleep(1200);
+                    clear();
+                    await sleep(300);
+                }
+            }
+
+            // Start once terminal is visible (saves CPU off-screen)
+            const terminal = document.getElementById('terminal-body');
+            const io = new IntersectionObserver(async (entries) => {
+                if (entries[0].isIntersecting) {
+                    io.disconnect();
+                    await boot();
+                    runLoop();
+                }
+            }, { threshold: 0.2 });
+            io.observe(terminal);
+        })();
+    </script>
+</body>
+
+
+</html>

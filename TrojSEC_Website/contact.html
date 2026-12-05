@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="any">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TROJSEC | Contact</title>
+    <script src="https://cdn.tailwindcss.com/"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Space Grotesk', 'system-ui', 'sans-serif'],
+                        body: ['Manrope', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; overflow-x: hidden; max-width: 100vw; }
+        body { font-family: 'Manrope', system-ui, sans-serif; background: #030303; color: #ffffff; overflow-x: hidden; max-width: 100vw; position: relative; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Space Grotesk', system-ui, sans-serif; }
+
+        /* Mobile navbar: always solid background so logo is visible */
+        @media (max-width: 768px) {
+            #navbar {
+                background: rgba(3,3,3,0.95) !important;
+                backdrop-filter: blur(16px) !important;
+                -webkit-backdrop-filter: blur(16px) !important;
+                border-bottom: 1px solid rgba(255,255,255,0.06) !important;
+            }
+        }
+
+        /* Mobile menu: solid background, better z-index handling */
+        .mobile-menu {
+            background: #030303 !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            display: flex;
+            visibility: hidden;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, visibility 0.3s;
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+            visibility: visible;
+            opacity: 1;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #030303; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+
+        .nav-link {
+            position: relative; overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .nav-link::before {
+            content: ''; position: absolute; inset: 0; border-radius: 0.5rem;
+            background: radial-gradient(circle at var(--nav-mx, 50%) var(--nav-my, 50%), rgba(255,255,255,0.08) 0%, transparent 70%);
+            opacity: 0; transition: opacity 0.4s ease; pointer-events: none;
+        }
+        .nav-link:hover::before { opacity: 1; }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: 2px; left: 50%; width: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+            transform: translateX(-50%); transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .nav-link:hover::after { width: 70%; }
+        .nav-link:hover {
+            text-shadow: 0 0 12px rgba(255,255,255,0.3);
+        }
+
+        .brand-name {
+            font-family: 'Space Grotesk', system-ui, sans-serif;
+            font-weight: 700; font-size: 15px; letter-spacing: 0.2em; text-transform: uppercase;
+        }
+        .brand-dark { color: rgba(255,255,255,0.9); }
+        .brand-force {
+            background: linear-gradient(135deg, #ffffff 0%, #555555 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .brand-divider {
+            width: 1px; height: 28px; background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.2), transparent);
+            margin: 0 10px;
+        }
+        .brand-tagline {
+            font-family: 'Manrope', system-ui, sans-serif;
+            font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+            color: rgba(255,255,255,0.25);
+        }
+
+        .grid-bg {
+            background-image:
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .noise::after {
+            content: '';
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none; z-index: 9999; opacity: 0.5;
+        }
+    </style>
+</head>
+<body class="noise">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-[rgba(3,3,3,0.85)] backdrop-blur-[16px] border-b border-white/[0.06]">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <!-- Logo + Brand -->
+            <a href="index.html" class="flex items-center gap-3 group relative self-stretch">
+                <div class="absolute -inset-3 bg-white/[0.03] rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm"></div>
+                <img src="trojsec-mark-white.svg" alt="TROJSEC Logo" class="relative h-7 sm:h-9 w-auto object-contain group-hover:scale-105 transition-transform duration-500">
+                <div class="flex items-center self-center">
+                    <div class="brand-divider"></div>
+                    <div class="flex flex-col justify-center leading-tight">
+                        <span class="brand-name whitespace-nowrap"><span class="brand-dark">Troj</span><span class="brand-force">SEC</span></span>
+                        <span class="brand-tagline hidden sm:inline">Security Research</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-1">
+                <a href="index.html" class="nav-link px-5 py-2.5 text-[13px] font-medium tracking-wide text-white/50 hover:text-white rounded-lg">Home</a>
+                <a href="index.html#services" class="nav-link px-5 py-2.5 text-[13px] font-medium tracking-wide text-white/50 hover:text-white rounded-lg">Services</a>
+                <a href="index.html#solutions" class="nav-link px-5 py-2.5 text-[13px] font-medium tracking-wide text-white/50 hover:text-white rounded-lg">Solutions</a>
+                <a class='nav-link px-5 py-2.5 text-[13px] font-medium tracking-wide text-white/50 hover:text-white rounded-lg' href='about.html'>About</a>
+                <a class='nav-link px-5 py-2.5 text-[13px] font-medium tracking-wide text-white/50 hover:text-white rounded-lg' href='team.html'>Team</a>
+                <a class='nav-link px-5 py-2.5 text-[13px] font-medium tracking-wide text-white/50 hover:text-white rounded-lg' href='pricing.html'>Pricing</a>
+                <a class='nav-link px-5 py-2.5 text-[13px] font-medium tracking-wide text-white/50 hover:text-white rounded-lg' href='contact.html'>Contact</a>
+            </div>
+
+            <!-- CTA + Hamburger -->
+            <div class="flex items-center gap-3">
+                <a class='hidden md:inline-flex items-center gap-2 px-5 py-2.5 bg-white text-black text-[13px] font-semibold tracking-wide rounded-lg hover:bg-white/90 transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,255,255,0.15)]' href='contact.html'>
+                    Get Protected
+                    <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-0.5 transition-transform"></i>
+                </a>
+                <button id="menuBtn" class="md:hidden w-11 h-11 flex flex-col items-center justify-center gap-1.5">
+                    <span class="w-6 h-px bg-white transition-all duration-300" id="bar1"></span>
+                    <span class="w-4 h-px bg-white transition-all duration-300 ml-auto" id="bar2"></span>
+                    <span class="w-6 h-px bg-white transition-all duration-300" id="bar3"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-0 z-40 bg-[#030303] flex flex-col items-center justify-center gap-8 overflow-y-auto py-10 pt-20">
+        <div class="flex flex-col items-center mb-6">
+            <img src="trojsec-mark-white.svg" alt="TROJSEC Logo" class="h-14 w-auto object-contain">
+            <div class="mt-3 flex flex-col items-center">
+                <span class="brand-name text-lg"><span class="brand-dark">Troj</span><span class="brand-force">SEC</span></span>
+                <span class="brand-tagline mt-0.5">Security Research</span>
+            </div>
+        </div>
+        <a href="index.html" class="text-2xl font-heading font-bold text-white/80 hover:text-white transition-colors py-2" onclick="closeMobileMenu()">Home</a>
+        <a href="index.html#services" class="text-2xl font-heading font-bold text-white/80 hover:text-white transition-colors py-2" onclick="closeMobileMenu()">Services</a>
+        <a href="index.html#solutions" class="text-2xl font-heading font-bold text-white/80 hover:text-white transition-colors py-2" onclick="closeMobileMenu()">Solutions</a>
+        <a class='text-2xl font-heading font-bold text-white/80 hover:text-white transition-colors py-2' href='about.html' onclick='closeMobileMenu()'>About</a>
+        <a class='text-2xl font-heading font-bold text-white/80 hover:text-white transition-colors py-2' href='team.html' onclick='closeMobileMenu()'>Team</a>
+        <a class='text-2xl font-heading font-bold text-white/80 hover:text-white transition-colors py-2' href='pricing.html' onclick='closeMobileMenu()'>Pricing</a>
+        <a class='text-2xl font-heading font-bold text-white/80 hover:text-white transition-colors py-2' href='contact.html' onclick='closeMobileMenu()'>Contact</a>
+        <a class='mt-4 px-8 py-3 bg-white text-black font-medium rounded-lg' href='contact.html' onclick='closeMobileMenu()'>Get Protected</a>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="min-h-screen flex items-center justify-center relative grid-bg overflow-hidden pt-16">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] md:w-[600px] md:h-[600px] bg-white/[0.02] rounded-full blur-[120px]"></div>
+
+        <div class="max-w-4xl mx-auto px-6 relative z-10 py-24">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 bg-white/5 mb-8">
+                    <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                    <span class="text-sm text-white/70 font-medium tracking-wide">Currently taking on new engagements</span>
+                </div>
+                <h1 class="font-heading font-bold text-4xl md:text-6xl lg:text-7xl tracking-tight leading-[0.95] mb-6">
+                    Let's Talk About<br>Your Exposure
+                </h1>
+                <p class="text-lg text-white/50 font-light max-w-xl mx-auto leading-relaxed">Tell me about your environment. I'll get back to you personally — no sales team in between.</p>
+            </div>
+
+            <form id="contactForm" class="max-w-xl mx-auto space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input type="text" name="from_name" placeholder="Full Name" required class="w-full px-5 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 text-sm focus:outline-none focus:border-white/30 transition-colors duration-300">
+                    <input type="email" name="from_email" placeholder="Work Email" required class="w-full px-5 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 text-sm focus:outline-none focus:border-white/30 transition-colors duration-300">
+                </div>
+                <input type="text" name="company" placeholder="Company Name" class="w-full px-5 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 text-sm focus:outline-none focus:border-white/30 transition-colors duration-300">
+                <select id="serviceSelect" name="service" class="w-full px-5 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-white/50 text-sm focus:outline-none focus:border-white/30 transition-colors duration-300 appearance-none" style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='rgba(255,255,255,0.3)' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: right 16px center;">
+                    <option value="" disabled selected>What are you looking for?</option>
+                    <option value="pentest">Penetration Testing</option>
+                    <option value="red-team">Red Teaming</option>
+                    <option value="threat-intel">Threat Intelligence</option>
+                    <option value="darkweb">Dark Web Intelligence</option>
+                    <option value="threat">Threat Response &amp; Analysis</option>
+                    <option value="credential">Credential Leak Protection</option>
+                    <option value="social">Social Engineering Assessment</option>
+                    <option value="edr">EDR Assessment</option>
+                    <option value="other">Other</option>
+                </select>
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+                <textarea name="message" placeholder="Tell me about your security needs..." rows="4" class="w-full px-5 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 text-sm focus:outline-none focus:border-white/30 transition-colors duration-300 resize-none"></textarea>
+                <button type="submit" class="w-full group inline-flex items-center justify-center gap-3 px-8 py-4 bg-white text-black font-medium rounded-xl hover:bg-white/90 transition-all duration-300 hover:shadow-[0_0_40px_rgba(255,255,255,0.1)]">
+                    Send Message
+                    <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+                </button>
+                <p class="text-center text-xs text-white/20 mt-2">No commitment required.</p>
+                <p id="formError" class="hidden text-center text-xs text-red-400/70 mt-2">Something went wrong. Please try again or email me directly.</p>
+            </form>
+
+            <div id="formSuccess" class="hidden max-w-xl mx-auto text-center py-16">
+                <div class="w-16 h-16 rounded-full bg-white/10 border border-white/20 flex items-center justify-center mx-auto mb-6">
+                    <i class="fa-solid fa-check text-2xl text-white"></i>
+                </div>
+                <h3 class="font-heading font-bold text-2xl mb-3">Message Sent</h3>
+                <p class="text-white/40 font-light">Thanks — I'll get back to you personally soon.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-16">
+                <div class="lg:col-span-1">
+                    <a href="index.html" class="flex items-center gap-3 mb-6">
+                        <img src="trojsec-mark-white.svg" alt="TROJSEC Logo" class="h-10 w-auto object-contain">
+                        <div class="flex flex-col">
+                            <span class="brand-name"><span class="brand-dark">Troj</span><span class="brand-force">SEC</span></span>
+                            <span class="brand-tagline">Security Research</span>
+                        </div>
+                    </a>
+                    <p class="text-sm text-white/30 font-light leading-relaxed mb-5">Independent offensive security research — attack surface mapping, dark web exposure tracking, and hands-on vulnerability testing.</p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-11 h-11 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center hover:border-white/30 hover:bg-white/10 transition-all duration-300">
+                            <i class="fa-brands fa-x-twitter text-sm text-white/50"></i>
+                        </a>
+                        <a href="#" class="w-11 h-11 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center hover:border-white/30 hover:bg-white/10 transition-all duration-300">
+                            <i class="fa-brands fa-linkedin-in text-sm text-white/50"></i>
+                        </a>
+                        <a href="#" class="w-11 h-11 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center hover:border-white/30 hover:bg-white/10 transition-all duration-300">
+                            <i class="fa-brands fa-github text-sm text-white/50"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-sm tracking-wider uppercase text-white/60 mb-6">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='dark-web-intelligence.html'>Dark Web Intelligence</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='penetration-testing.html'>Penetration Testing</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='threat-response.html'>Threat Response & Analysis</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='credential-leak-protection.html'>Credential Leak Protection</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='social-engineering.html'>Social Engineering Assessment</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='edr-assessment.html'>EDR Assessment</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-sm tracking-wider uppercase text-white/60 mb-6">Company</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1">Home</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='pricing.html'>Pricing</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='about.html'>About Us</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='team.html'>Our Team</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='contact.html'>Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-white/10">
+                <p class="text-xs text-white/20">&copy; 2026 TrojSEC. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a class='text-xs text-white/20 hover:text-white/50 transition-colors py-2 px-1' href='privacy.html'>Privacy Policy</a>
+                    <a class='text-xs text-white/20 hover:text-white/50 transition-colors py-2 px-1' href='terms.html'>Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const bar1 = document.getElementById('bar1');
+        const bar2 = document.getElementById('bar2');
+        const bar3 = document.getElementById('bar3');
+        let menuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('open');
+            if (menuOpen) {
+                bar1.style.transform = 'rotate(45deg) translate(4px, 4px)';
+                bar2.style.opacity = '0';
+                bar3.style.transform = 'rotate(-45deg) translate(4px, -4px)';
+                document.body.style.overflow = 'hidden';
+            } else {
+                closeMobileMenu();
+            }
+        });
+
+        function closeMobileMenu() {
+            menuOpen = false;
+            mobileMenu.classList.remove('open');
+            bar1.style.transform = '';
+            bar2.style.opacity = '1';
+            bar3.style.transform = '';
+            document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('mousemove', (e) => {
+                const rect = link.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
+                const y = ((e.clientY - rect.top) / rect.height * 100).toFixed(1);
+                link.style.setProperty('--nav-mx', x + '%');
+                link.style.setProperty('--nav-my', y + '%');
+            });
+        });
+
+        const contactForm = document.getElementById('contactForm');
+        const formSuccess = document.getElementById('formSuccess');
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+
+        // Pre-fill from URL params (?service=...&tier=...) — used by pricing page links
+        (function prefillFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const svc = params.get('service');
+            const tier = params.get('tier');
+            const select = document.getElementById('serviceSelect');
+            if (svc && select) {
+                const match = Array.from(select.options).find(o => o.value === svc);
+                if (match) {
+                    select.value = svc;
+                    select.classList.remove('text-white/30');
+                    select.classList.add('text-white');
+                }
+            }
+            if (tier) {
+                const messageBox = contactForm.querySelector('textarea[name="message"]');
+                if (messageBox && !messageBox.value) {
+                    const tierLabel = { core: 'Core', pro: 'Pro', apex: 'Apex' }[tier.toLowerCase()] || tier;
+                    messageBox.value = `Interested in the ${tierLabel} tier. Happy to share more about our environment on the scoping call.`;
+                }
+            }
+        })();
+
+        // Submissions are emailed to you through FormSubmit (https://formsubmit.co).
+        // The very first submission sends a one-time "Activate Form" email to this address;
+        // nothing is delivered until you click that link. After activating, you can replace the
+        // address below with the random string FormSubmit emails you, to keep it out of the page source.
+        const FORM_ENDPOINT = 'https://formsubmit.co/ajax/0xtr0j4n@eg-sec.xyz';
+
+        const formError = document.getElementById('formError');
+        const defaultErrorText = formError.textContent;
+        const submitBtnHtml = submitBtn.innerHTML;
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            formError.classList.add('hidden');
+
+            const data = new FormData(contactForm);
+            const field = (key) => (data.get(key) || '').toString().trim();
+            const serviceSelect = document.getElementById('serviceSelect');
+            const service = serviceSelect.value
+                ? serviceSelect.options[serviceSelect.selectedIndex].text
+                : 'Not specified';
+            const name = field('from_name');
+            const email = field('from_email');
+
+            const payload = {
+                name: name,
+                email: email,
+                company: field('company') || 'Not provided',
+                service: service,
+                message: field('message') || 'Not provided',
+                page: window.location.href,
+                _subject: `New inquiry from ${name} — ${service}`,
+                _replyto: email,
+                _template: 'table',
+                _honey: field('_honey')
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-sm"></i> Sending...';
+
+            try {
+                const res = await fetch(FORM_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await res.json().catch(() => ({}));
+                if (res.ok && String(result.success) === 'true') {
+                    contactForm.style.display = 'none';
+                    formSuccess.classList.remove('hidden');
+                    return;
+                }
+                throw new Error(result.message || '');
+            } catch (err) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = submitBtnHtml;
+                // Show FormSubmit's own text for the one-time activation notice; a generic message otherwise.
+                formError.textContent = /activat/i.test(err.message) ? err.message : defaultErrorText;
+                formError.classList.remove('hidden');
+            }
+        });
+
+        document.querySelectorAll('select option').forEach(opt => {
+            opt.style.background = '#111';
+            opt.style.color = '#fff';
+        });
+    </script>
+</body>
+
+
+</html>

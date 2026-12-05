@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="any">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TROJSEC | Pricing</title>
+    <script src="https://cdn.tailwindcss.com/"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Space Grotesk', 'system-ui', 'sans-serif'],
+                        body: ['Manrope', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; overflow-x: hidden; max-width: 100vw; }
+        body { font-family: 'Manrope', system-ui, sans-serif; background: #030303; color: #ffffff; overflow-x: hidden; max-width: 100vw; position: relative; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Space Grotesk', system-ui, sans-serif; }
+
+        @media (max-width: 768px) {
+            #navbar { background: rgba(3,3,3,0.95) !important; backdrop-filter: blur(16px) !important; -webkit-backdrop-filter: blur(16px) !important; border-bottom: 1px solid rgba(255,255,255,0.06) !important; }
+        }
+        .mobile-menu { background: #030303 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; display: flex; visibility: hidden; opacity: 0; transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, visibility 0.3s; }
+        .mobile-menu.open { transform: translateX(0); visibility: visible; opacity: 1; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #030303; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+        .nav-link { position: relative; overflow: hidden; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .nav-link::before { content: ''; position: absolute; inset: 0; border-radius: 0.5rem; background: radial-gradient(circle at var(--nav-mx, 50%) var(--nav-my, 50%), rgba(255,255,255,0.08) 0%, transparent 70%); opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
+        .nav-link:hover::before { opacity: 1; }
+        .nav-link::after { content: ''; position: absolute; bottom: 2px; left: 50%; width: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent); transform: translateX(-50%); transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .nav-link:hover::after { width: 70%; }
+        .nav-link:hover { text-shadow: 0 0 12px rgba(255,255,255,0.3); }
+        .brand-name { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.2em; text-transform: uppercase; }
+        .brand-dark { color: rgba(255,255,255,0.9); }
+        .brand-force { background: linear-gradient(135deg, #ffffff 0%, #555555 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .brand-divider { width: 1px; height: 28px; background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.2), transparent); margin: 0 10px; }
+        .brand-tagline { font-family: 'Manrope', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.25); }
+        .grid-bg { background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 60px 60px; }
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .noise::after { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9999; opacity: 0.5; }
+
+        /* Tier colors */
+        .tier-core { --tc: 148, 163, 184; }
+        .tier-pro  { --tc: 90, 140, 160; }
+        .tier-apex { --tc: 180, 70, 70; }
+        .tier-apex:hover { --tc: 210, 90, 90; }
+        .tier-core:hover { --tc: 200, 215, 230; }
+        .tier-pro:hover  { --tc: 140, 200, 220; }
+
+        .tier-card { position: relative; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); background: linear-gradient(180deg, rgba(var(--tc), 0.03) 0%, rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.015) 100%); border-color: rgba(var(--tc), 0.08); }
+        .tier-card::before { content: ''; position: absolute; top: 0; left: 5%; right: 5%; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--tc), 0.5), transparent); opacity: 0; transition: opacity 0.5s ease; }
+        .tier-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 45%; background: radial-gradient(ellipse at 50% 0%, rgba(var(--tc), 0.04) 0%, transparent 70%); pointer-events: none; opacity: 0; transition: opacity 0.5s ease; }
+        .tier-card:hover::before { opacity: 1; }
+        .tier-card:hover::after { opacity: 1; }
+        .tier-card:hover { border-color: rgba(var(--tc), 0.2); transform: translateY(-6px); box-shadow: 0 25px 60px -15px rgba(0,0,0,0.6), 0 0 80px -20px rgba(var(--tc), 0.06); }
+
+        .tier-card h2 { color: rgba(var(--tc), 0.85); }
+        .tier-card .service-section h3 { border-color: rgba(var(--tc), 0.2); }
+        .tier-card .price-zone { background: linear-gradient(180deg, rgba(var(--tc), 0.04) 0%, rgba(255,255,255,0.01) 100%); }
+        .tier-card .cta-zone a { border-color: rgba(var(--tc), 0.12); color: rgba(var(--tc), 0.6); }
+        .tier-card .cta-zone a:hover { border-color: rgba(var(--tc), 0.35); background: rgba(var(--tc), 0.08); color: rgba(var(--tc), 0.95); }
+        .price-zone { background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%); border-radius: 12px; padding: 16px 0; margin-bottom: 16px; }
+        .service-section { position: relative; }
+        .section-divider { height: 1px; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.08) 20%, rgba(255,255,255,0.08) 80%, transparent 100%); }
+        .cta-zone { background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.04) 100%); border-radius: 0 0 16px 16px; margin: 0 -32px; padding: 28px 32px 0; }
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+
+        .mosaic-card { position: relative; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); background: #0a0a0a; }
+        .mosaic-card:hover { background: #111111; border-color: rgba(255,255,255,0.12); }
+        .mosaic-idx { font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 12px; letter-spacing: 0.3em; color: rgba(255,255,255,0.08); transition: color 0.4s ease; line-height: 1; }
+        .mosaic-card:hover .mosaic-idx { color: rgba(255,255,255,0.2); }
+        .mosaic-line { height: 1px; background: rgba(255,255,255,0.06); }
+        .mosaic-card:hover .mosaic-line { background: rgba(255,255,255,0.12); }
+        .mosaic-card .mosaic-title { transition: color 0.4s ease; }
+        .mosaic-card:hover .mosaic-title { color: #ffffff; }
+        .mosaic-sep { height: 1px; background: rgba(255,255,255,0.05); }
+    </style>
+</head>
+<body class="noise">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-[rgba(3,3,3,0.85)] backdrop-blur-[16px] border-b border-white/[0.06]">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group relative self-stretch">
+                <div class="absolute -inset-3 bg-white/[0.03] rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm"></div>
+                <img src="trojsec-mark-white.svg" alt="TROJSEC Logo" class="relative h-7 sm:h-9 w-auto object-contain group-hover:scale-105 transition-transform duration-500">
+                <div class="flex items-center self-center">
+                    <div class="brand-divider"></div>
+                    <div class="flex flex-col justify-center leading-tight">
+                        <span class="brand-name whitespace-nowrap"><span class="brand-dark">Troj</span><span class="brand-force">SEC</span></span>
+                        <span class="brand-tagline hidden sm:inline">Security Research</span>
+                    </div>
+                </div>
+            </a>
+            <div class="hidden md:flex items-center gap-1">
+                <a href="index.html" class="nav-link px-5 py-2.5 text-[13px] font-medium tracking-wide text-white/50 hover:text-white rounded-lg">Home</a>
+                <a href="index.html#services" class="nav-link px-5 py-2.5 text-[13px] font-medium tracking-wide text-white/50 hover:text-white rounded-lg">Services</a>
+                <a class='nav-link px-5 py-2.5 text-[13px] font-medium tracking-wide text-white hover:text-white rounded-lg' href='pricing.html'>Pricing</a>
+                <a class='nav-link px-5 py-2.5 text-[13px] font-medium tracking-wide text-white/50 hover:text-white rounded-lg' href='about.html'>About</a>
+                <a class='nav-link px-5 py-2.5 text-[13px] font-medium tracking-wide text-white/50 hover:text-white rounded-lg' href='team.html'>Team</a>
+                <a class='nav-link px-5 py-2.5 text-[13px] font-medium tracking-wide text-white/50 hover:text-white rounded-lg' href='contact.html'>Contact</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a class='hidden md:inline-flex items-center gap-2 px-5 py-2.5 bg-white text-black text-[13px] font-semibold tracking-wide rounded-lg hover:bg-white/90 transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,255,255,0.15)]' href='contact.html'>
+                    Get Protected
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+                <button id="menuBtn" class="md:hidden w-11 h-11 flex flex-col items-center justify-center gap-1.5">
+                    <span class="w-6 h-px bg-white transition-all duration-300" id="bar1"></span>
+                    <span class="w-4 h-px bg-white transition-all duration-300 ml-auto" id="bar2"></span>
+                    <span class="w-6 h-px bg-white transition-all duration-300" id="bar3"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="mobileMenu" class="mobile-menu fixed inset-0 z-40 bg-[#030303] flex flex-col items-center justify-center gap-8 overflow-y-auto py-10 pt-20">
+        <div class="flex flex-col items-center mb-6">
+            <img src="trojsec-mark-white.svg" alt="TROJSEC Logo" class="h-14 w-auto object-contain">
+            <div class="mt-3 flex flex-col items-center">
+                <span class="brand-name text-lg"><span class="brand-dark">Troj</span><span class="brand-force">SEC</span></span>
+                <span class="brand-tagline mt-0.5">Security Research</span>
+            </div>
+        </div>
+        <a href="index.html" class="text-2xl font-heading font-bold text-white/80 hover:text-white transition-colors py-2" onclick="closeMobileMenu()">Home</a>
+        <a href="index.html#services" class="text-2xl font-heading font-bold text-white/80 hover:text-white transition-colors py-2" onclick="closeMobileMenu()">Services</a>
+        <a class='text-2xl font-heading font-bold text-white hover:text-white transition-colors py-2' href='pricing.html' onclick='closeMobileMenu()'>Pricing</a>
+        <a class='text-2xl font-heading font-bold text-white/80 hover:text-white transition-colors py-2' href='about.html' onclick='closeMobileMenu()'>About</a>
+        <a class='text-2xl font-heading font-bold text-white/80 hover:text-white transition-colors py-2' href='team.html' onclick='closeMobileMenu()'>Team</a>
+        <a class='text-2xl font-heading font-bold text-white/80 hover:text-white transition-colors py-2' href='contact.html' onclick='closeMobileMenu()'>Contact</a>
+        <a class='mt-4 px-8 py-3 bg-white text-black font-medium rounded-lg' href='contact.html' onclick='closeMobileMenu()'>Get Protected</a>
+    </div>
+
+    <!-- Availability Band -->
+    <section class="border-b border-white/10 bg-[#050505] mt-16">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-center sm:text-left">
+            <div class="flex items-center gap-3">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white/40 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-white/80"></span>
+                </span>
+                <span class="text-xs text-white/40 tracking-[0.25em] uppercase font-body font-bold">Availability</span>
+            </div>
+            <span class="hidden sm:inline text-white/15">|</span>
+            <p class="text-sm text-white/70 font-light">Taking on a limited number of independent engagements — scoped individually.</p>
+            <span class="hidden sm:inline text-white/15">|</span>
+            <a class='text-sm text-white font-medium hover:text-white/70 transition-colors inline-flex items-center gap-1.5' href='contact.html'>
+                Get in touch <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- HERO -->
+    <section class="relative pt-16 md:pt-24 pb-12 md:pb-16 grid-bg overflow-hidden border-b border-white/10">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] md:w-[700px] md:h-[600px] bg-white/[0.02] rounded-full blur-[140px] pointer-events-none"></div>
+        <div class="max-w-5xl mx-auto px-6 relative z-10 text-center">
+            <div class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 mb-8">
+                <span class="w-2 h-2 rounded-full bg-white/60 animate-pulse"></span>
+                <span class="text-sm text-white/60">Independent. Scope-based. Custom-quoted.</span>
+            </div>
+            <h1 class="reveal font-heading font-semibold text-4xl md:text-6xl lg:text-7xl tracking-tight leading-[0.95] mb-6">
+                Engagement Pricing
+            </h1>
+            <p class="reveal text-lg md:text-xl text-white/50 font-light leading-relaxed max-w-2xl mx-auto mb-10">
+                Every tier is handled personally — no handoff to a junior analyst. Scope and depth scale across Core, Pro, and Apex; the person doing the work doesn't change.
+            </p>
+
+
+        </div>
+    </section>
+
+    <!-- PRICING TIERS -->
+    <section class="py-12 md:py-20 border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="reveal mb-12 md:mb-14">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-1.5 h-1.5 bg-white/50 rounded-sm"></div>
+                    <span class="text-sm text-white/40 tracking-widest uppercase font-body">Engagement Tiers</span>
+                </div>
+                <h2 class="font-heading font-semibold text-3xl md:text-[44px] tracking-tight leading-[1.05] mb-3">Choose Your Coverage Level</h2>
+                <p class="text-white/50 font-light leading-relaxed max-w-2xl">Every tier includes all services — penetration testing, threat intelligence, and red teaming. Scope, depth, and program coverage scale across Core, Pro, and Apex.</p>
+            </div>
+
+            <div class="flex md:grid md:grid-cols-3 gap-4 md:gap-5 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-6 px-6 md:mx-0 md:px-0">
+                <!-- CORE -->
+                <div class="reveal tier-card tier-core flex flex-col p-6 sm:p-8 min-w-[85vw] md:min-w-0 snap-start flex-shrink-0 rounded-2xl border border-white/[0.08]">
+                    <div class="mb-8 pb-6 border-b border-white/[0.06]">
+                        <h2 class="font-heading text-[28px] font-semibold tracking-[0.12em] uppercase leading-none">Core</h2>
+                        <p class="text-[13px] text-white/35 font-light mt-2">Essential coverage</p>
+                    </div>
+
+                    <!-- Penetration Testing -->
+                    <div class="service-section mb-0 pb-7">
+                        <h3 class="font-heading font-semibold text-[13px] tracking-tight text-white/80 mb-4 pl-3 border-l-2 border-white/[0.15]">Penetration Testing</h3>
+                        <div class="price-zone px-1">
+                            <p class="text-[11px] text-white/35 tracking-[0.15em] uppercase mb-3 font-body">Starting from</p>
+                            <p class="font-heading font-extralight text-[40px] tracking-tighter tabular-nums leading-none"><span class="price" data-min="1200" data-max="2800"></span></p>
+                            <p class="text-[11px] text-white/25 font-body mt-2.5 font-light">per engagement</p>
+                        </div>
+                        <ul class="space-y-2.5 text-[13px] mt-4">
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">External attack surface scan</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Single web application pentest</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Findings report with reproduction steps</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">One retest within 30 days</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">30-min operator review call</span></li>
+                        </ul>
+                    </div>
+                    <div class="section-divider my-0"></div>
+
+                    <!-- Threat Intelligence -->
+                    <div class="service-section py-7">
+                        <h3 class="font-heading font-semibold text-[13px] tracking-tight text-white/80 mb-4 pl-3 border-l-2 border-white/[0.15]">Threat Intelligence</h3>
+                        <ul class="space-y-2.5 text-[13px]">
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Dark web &amp; paste site monitoring</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Domain credential leak alerts</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Weekly intelligence briefs</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Email-based delivery</span></li>
+                        </ul>
+                    </div>
+                    <div class="section-divider my-0"></div>
+
+                    <!-- Red Teaming -->
+                    <div class="service-section py-7 flex-1">
+                        <h3 class="font-heading font-semibold text-[13px] tracking-tight text-white/80 mb-4 pl-3 border-l-2 border-white/[0.15]">Red Teaming</h3>
+                        <ul class="space-y-2.5 text-[13px]">
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Single-vector adversary simulation</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">One defined objective (data, access, persistence)</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Attack path summary with IOCs</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Detection gap callout</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Operator debrief call</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="section-divider my-0"></div>
+                    <div class="cta-zone pb-1">
+                        <a class='block w-full text-center px-5 py-4 rounded-xl border border-white/[0.12] text-white/60 text-sm font-medium hover:bg-white/[0.08] hover:border-white/25 hover:text-white/90 transition-all duration-300' href='contactabfa.html?tier=core'>Request a Briefing</a>
+                    </div>
+                </div>
+
+                <!-- PRO -->
+                <div class="reveal tier-card tier-pro flex flex-col p-6 sm:p-8 min-w-[85vw] md:min-w-0 snap-start flex-shrink-0 rounded-2xl border border-white/[0.08]" style="transition-delay: 0.1s">
+                    <div class="mb-8 pb-6 border-b border-white/[0.06]">
+                        <h2 class="font-heading text-[28px] font-semibold tracking-[0.12em] uppercase leading-none">Pro</h2>
+                        <p class="text-[13px] text-white/35 font-light mt-2">Extended coverage</p>
+                    </div>
+
+                    <!-- Penetration Testing -->
+                    <div class="service-section mb-0 pb-7">
+                        <h3 class="font-heading font-semibold text-[13px] tracking-tight text-white/80 mb-4 pl-3 border-l-2 border-white/[0.15]">Penetration Testing</h3>
+                        <div class="price-zone px-1">
+                            <p class="text-[11px] text-white/35 tracking-[0.15em] uppercase mb-3 font-body">Starting from</p>
+                            <p class="font-heading font-extralight text-[40px] tracking-tighter tabular-nums leading-none"><span class="price" data-min="3500" data-max="6500"></span></p>
+                            <p class="text-[11px] text-white/25 font-body mt-2.5 font-light">per engagement</p>
+                        </div>
+                        <ul class="space-y-2.5 text-[13px] mt-4">
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">External + internal network testing</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Web application + API coverage</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Attack-path narrative + executive summary</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Unlimited retests within 60 days</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Direct line to operator through remediation</span></li>
+                        </ul>
+                    </div>
+                    <div class="section-divider my-0"></div>
+
+                    <!-- Threat Intelligence -->
+                    <div class="service-section py-7">
+                        <h3 class="font-heading font-semibold text-[13px] tracking-tight text-white/80 mb-4 pl-3 border-l-2 border-white/[0.15]">Threat Intelligence</h3>
+                        <ul class="space-y-2.5 text-[13px]">
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Everything in Core</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Real-time push alerts (Slack / webhook)</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Threat actor dossiers for your sector</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Monthly executive briefing call</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Executive &amp; VIP account watch</span></li>
+                        </ul>
+                    </div>
+                    <div class="section-divider my-0"></div>
+
+                    <!-- Red Teaming -->
+                    <div class="service-section py-7 flex-1">
+                        <h3 class="font-heading font-semibold text-[13px] tracking-tight text-white/80 mb-4 pl-3 border-l-2 border-white/[0.15]">Red Teaming</h3>
+                        <ul class="space-y-2.5 text-[13px]">
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Focused penetration testing</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Asset management &amp; inventory baseline</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">WAF tuning recommendations</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Dark web leak protection layer</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Free unlimited retests through close</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="section-divider my-0"></div>
+                    <div class="cta-zone pb-1">
+                        <a class='block w-full text-center px-5 py-4 rounded-xl border border-white/[0.12] text-white/60 text-sm font-medium hover:bg-white/[0.08] hover:border-white/25 hover:text-white/90 transition-all duration-300' href='contact74c1.html?tier=pro'>Request a Briefing</a>
+                    </div>
+                </div>
+
+                <!-- APEX -->
+                <div class="reveal tier-card tier-apex flex flex-col p-6 sm:p-8 min-w-[85vw] md:min-w-0 snap-start flex-shrink-0 rounded-2xl border border-white/[0.08]" style="transition-delay: 0.2s">
+                    <div class="mb-8 pb-6 border-b border-white/[0.06]">
+                        <h2 class="font-heading text-[28px] font-semibold tracking-[0.12em] uppercase leading-none">Apex</h2>
+                        <p class="text-[13px] text-white/35 font-light mt-2">Full-spectrum defense</p>
+                    </div>
+
+                    <!-- Penetration Testing -->
+                    <div class="service-section mb-0 pb-7">
+                        <h3 class="font-heading font-semibold text-[13px] tracking-tight text-white/80 mb-4 pl-3 border-l-2 border-white/[0.15]">Penetration Testing</h3>
+                        <div class="price-zone px-1">
+                            <p class="text-[11px] text-white/35 tracking-[0.15em] uppercase mb-3 font-body">Starting from</p>
+                            <p class="font-heading font-extralight text-[40px] tracking-tighter tabular-nums leading-none"><span class="apex-price"></span></p>
+                            <p class="text-[11px] text-white/25 font-body mt-2.5 font-light">per engagement</p>
+                        </div>
+                        <ul class="space-y-2.5 text-[13px] mt-4">
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Full scope: external, internal, web, API, cloud, mobile</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Product security management included</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Quarterly threat-aligned retests</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Secure code sessions for your engineers</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Findings guarantee &middot; no findings, partial refund</span></li>
+                        </ul>
+                    </div>
+                    <div class="section-divider my-0"></div>
+
+                    <!-- Threat Intelligence -->
+                    <div class="service-section py-7">
+                        <h3 class="font-heading font-semibold text-[13px] tracking-tight text-white/80 mb-4 pl-3 border-l-2 border-white/[0.15]">Threat Intelligence</h3>
+                        <ul class="space-y-2.5 text-[13px]">
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Everything in Pro</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Priority scheduling and deeper scope coverage</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Custom collection requirements (RFI)</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Third-party &amp; supply chain monitoring</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">IdP auto-reset hooks (Okta / Entra / Google)</span></li>
+                        </ul>
+                    </div>
+                    <div class="section-divider my-0"></div>
+
+                    <!-- Red Teaming -->
+                    <div class="service-section py-7 flex-1">
+                        <h3 class="font-heading font-semibold text-[13px] tracking-tight text-white/80 mb-4 pl-3 border-l-2 border-white/[0.15]">Red Teaming</h3>
+                        <ul class="space-y-2.5 text-[13px]">
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Product security management program</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Cloud configuration review (AWS / Azure / GCP)</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Vulnerability management program</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Third-party &amp; asset management dark web watch</span></li>
+                            <li class="flex gap-3 items-start"><i class="fa-solid fa-check text-white/30 mt-[5px] text-[10px] w-3 shrink-0"></i><span class="text-white/55 font-light leading-relaxed">Direct remediation support with practical sessions</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="section-divider my-0"></div>
+                    <div class="cta-zone pb-1">
+                        <a class='block w-full text-center px-5 py-4 rounded-xl border border-white/[0.12] text-white/60 text-sm font-medium hover:bg-white/[0.08] hover:border-white/25 hover:text-white/90 transition-all duration-300' href='contact7ef7.html?tier=apex'>Request a Briefing</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADD-ONS / WHAT EVERY ENGAGEMENT INCLUDES -->
+    <section class="py-12 md:py-20 border-b border-white/10 relative overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-white/[0.02] rounded-full blur-[160px] pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div class="reveal max-w-3xl mb-12">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-1.5 h-1.5 bg-white/50 rounded-sm"></div>
+                    <span class="text-sm text-white/40 tracking-widest uppercase font-body">Included with Pro &amp; Apex</span>
+                </div>
+                <h2 class="font-heading font-semibold text-3xl md:text-4xl tracking-tight leading-[1.05] mb-4">Beyond the Tier Sheet</h2>
+                <p class="text-white/50 font-light leading-relaxed">Every senior engagement carries these guarantees and program elements at no additional line-item cost. Some are tier-gated, all are negotiable on the scoping call.</p>
+            </div>
+
+            <div class="reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[1px] bg-white/[0.05]">
+                <div class="mosaic-card lg:col-span-2 p-5 sm:p-8 bg-[#080808]">
+                    <div class="flex items-start justify-between mb-5">
+                        <span class="mosaic-idx">01</span>
+                        <div class="w-10 mosaic-line"></div>
+                    </div>
+                    <h3 class="mosaic-title font-heading font-semibold text-sm tracking-tight text-white/70 mb-3">AI Security Workflow</h3>
+                    <p class="text-[13px] text-white/30 font-light leading-relaxed max-w-lg">Implement or harden AI/LLM pipelines, code-generation guardrails, and prompt-injection defences for engineering teams shipping AI features.</p>
+                </div>
+                <div class="mosaic-card p-5 sm:p-8 bg-[#080808]">
+                    <div class="flex items-start justify-between mb-5">
+                        <span class="mosaic-idx">02</span>
+                        <div class="w-10 mosaic-line"></div>
+                    </div>
+                    <h3 class="mosaic-title font-heading font-semibold text-sm tracking-tight text-white/70 mb-3">Free Unlimited Retests</h3>
+                    <p class="text-[13px] text-white/30 font-light leading-relaxed">We verify your fixes work as many times as needed through the remediation window. No new statement of work, no surprise invoice.</p>
+                </div>
+                <div class="mosaic-card p-5 sm:p-8 bg-[#080808]">
+                    <div class="flex items-start justify-between mb-5">
+                        <span class="mosaic-idx">03</span>
+                        <div class="w-10 mosaic-line"></div>
+                    </div>
+                    <h3 class="mosaic-title font-heading font-semibold text-sm tracking-tight text-white/70 mb-3">Direct Remediation Support</h3>
+                    <p class="text-[13px] text-white/30 font-light leading-relaxed">Direct line to the operator who ran your engagement, plus scheduled practical sessions to guide your engineers through fixes.</p>
+                </div>
+                <div class="mosaic-card lg:col-span-2 p-5 sm:p-8 bg-[#080808]">
+                    <div class="flex items-start justify-between mb-5">
+                        <span class="mosaic-idx">04</span>
+                        <div class="w-10 mosaic-line"></div>
+                    </div>
+                    <h3 class="mosaic-title font-heading font-semibold text-sm tracking-tight text-white/70 mb-3">Findings Guarantee</h3>
+                    <p class="text-[13px] text-white/30 font-light leading-relaxed max-w-lg">If we don't surface meaningful, actionable findings in scope, we restructure the engagement or partially refund. Confidence is the product.</p>
+                </div>
+                <div class="mosaic-card lg:col-span-2 p-5 sm:p-8 bg-[#080808]">
+                    <div class="flex items-start justify-between mb-5">
+                        <span class="mosaic-idx">05</span>
+                        <div class="w-10 mosaic-line"></div>
+                    </div>
+                    <h3 class="mosaic-title font-heading font-semibold text-sm tracking-tight text-white/70 mb-3">Secure Code Sessions</h3>
+                    <p class="text-[13px] text-white/30 font-light leading-relaxed max-w-lg">Hands-on walkthroughs with your engineers covering root causes, secure patterns, and how attackers would chain what we found.</p>
+                </div>
+                <div class="mosaic-card p-5 sm:p-8 bg-[#080808]">
+                    <div class="flex items-start justify-between mb-5">
+                        <span class="mosaic-idx">06</span>
+                        <div class="w-10 mosaic-line"></div>
+                    </div>
+                    <h3 class="mosaic-title font-heading font-semibold text-sm tracking-tight text-white/70 mb-3">Same Person, Every Time</h3>
+                    <p class="text-[13px] text-white/30 font-light leading-relaxed">The operator who scopes is the operator who executes, writes the report, and stays through retest. No tiered handoffs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-12 md:py-20 border-b border-white/10">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <div class="w-1.5 h-1.5 bg-white/50 rounded-sm"></div>
+                    <span class="text-sm text-white/40 tracking-widest uppercase font-body">Pricing FAQ</span>
+                </div>
+                <h2 class="font-heading font-semibold text-3xl md:text-4xl tracking-tight">Before You Pick a Tier</h2>
+            </div>
+            <div class="space-y-3">
+                <details class="group rounded-xl border border-white/10 bg-white/[0.02] hover:border-white/20 transition-colors duration-300">
+                    <summary class="flex items-center justify-between cursor-pointer px-6 py-5">
+                        <span class="font-heading font-bold text-base">Will these engagements affect the security of my production environment?</span>
+                        <div class="flex-shrink-0 w-8 h-8 flex items-center justify-center"><i class="fa-solid fa-plus text-white/40 group-open:rotate-45 transition-transform duration-300"></i></div>
+                    </summary>
+                    <p class="px-6 pb-5 text-sm text-white/55 font-light leading-relaxed">Engagements are production-safe by default. Rules of engagement are agreed before any active testing, change windows are coordinated with your team, and destructive techniques are only authorised in staging or with explicit sign-off.</p>
+                </details>
+
+                <details class="group rounded-xl border border-white/10 bg-white/[0.02] hover:border-white/20 transition-colors duration-300">
+                    <summary class="flex items-center justify-between cursor-pointer px-6 py-5">
+                        <span class="font-heading font-bold text-base">How do I choose the right tier?</span>
+                        <div class="flex-shrink-0 w-8 h-8 flex items-center justify-center"><i class="fa-solid fa-plus text-white/40 group-open:rotate-45 transition-transform duration-300"></i></div>
+                    </summary>
+                    <p class="px-6 pb-5 text-sm text-white/55 font-light leading-relaxed">We start with a free scoping conversation. Based on your environment, asset inventory, recent threat exposure, and team capacity, we recommend the tier that matches the actual risk rather than the largest invoice. If a smaller tier fits, we say so.</p>
+                </details>
+
+                <details class="group rounded-xl border border-white/10 bg-white/[0.02] hover:border-white/20 transition-colors duration-300">
+                    <summary class="flex items-center justify-between cursor-pointer px-6 py-5">
+                        <span class="font-heading font-bold text-base">Why a range instead of a fixed price?</span>
+                        <div class="flex-shrink-0 w-8 h-8 flex items-center justify-center"><i class="fa-solid fa-plus text-white/40 group-open:rotate-45 transition-transform duration-300"></i></div>
+                    </summary>
+                    <p class="px-6 pb-5 text-sm text-white/55 font-light leading-relaxed">Asset count, attack surface, regulatory context, and remediation depth move the number. The range reflects the realistic span we see across actual engagements. The exact figure is locked at scoping, before any work begins.</p>
+                </details>
+
+                <details class="group rounded-xl border border-white/10 bg-white/[0.02] hover:border-white/20 transition-colors duration-300">
+                    <summary class="flex items-center justify-between cursor-pointer px-6 py-5">
+                        <span class="font-heading font-bold text-base">What if my scope falls outside these tiers?</span>
+                        <div class="flex-shrink-0 w-8 h-8 flex items-center justify-center"><i class="fa-solid fa-plus text-white/40 group-open:rotate-45 transition-transform duration-300"></i></div>
+                    </summary>
+                    <p class="px-6 pb-5 text-sm text-white/55 font-light leading-relaxed">Tiers are starting points. For unusual scope or regulated environments, I'll put together a custom engagement with the same transparency.</p>
+                </details>
+
+                <details class="group rounded-xl border border-white/10 bg-white/[0.02] hover:border-white/20 transition-colors duration-300">
+                    <summary class="flex items-center justify-between cursor-pointer px-6 py-5">
+                        <span class="font-heading font-bold text-base">Are retests included?</span>
+                        <div class="flex-shrink-0 w-8 h-8 flex items-center justify-center"><i class="fa-solid fa-plus text-white/40 group-open:rotate-45 transition-transform duration-300"></i></div>
+                    </summary>
+                    <p class="px-6 pb-5 text-sm text-white/55 font-light leading-relaxed">Core tiers include one retest within 30 days of report delivery. Pro and Apex tiers include unlimited retests through the remediation window. Apex adds quarterly threat-aligned retests for the duration of the relationship.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-16 md:py-24 relative overflow-hidden">
+        <div class="absolute inset-0 grid-bg opacity-50"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-white/[0.02] rounded-full blur-[180px] pointer-events-none"></div>
+        <div class="max-w-3xl mx-auto px-6 text-center relative z-10">
+            <h2 class="reveal font-heading font-semibold text-4xl md:text-5xl tracking-tight leading-[0.95] mb-6">Not Sure Which Tier?</h2>
+            <p class="reveal text-lg text-white/50 font-light leading-relaxed mb-10 max-w-xl mx-auto">Book a 30-minute scoping conversation. I'll recommend a fit based on your actual environment, not your budget.</p>
+            <a class='reveal inline-flex items-center justify-center gap-3 px-8 py-4 bg-white text-black font-medium rounded-xl hover:bg-white/90 transition-all duration-300 hover:shadow-[0_0_40px_rgba(255,255,255,0.1)]' href='contact.html'>
+                Book a Scoping Call
+                <i class="fa-solid fa-arrow-right text-sm"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-16">
+                <div class="lg:col-span-1">
+                    <a href="index.html" class="flex items-center gap-3 mb-6">
+                        <img src="trojsec-mark-white.svg" alt="TROJSEC Logo" class="h-10 w-auto object-contain">
+                        <div class="flex flex-col">
+                            <span class="brand-name"><span class="brand-dark">Troj</span><span class="brand-force">SEC</span></span>
+                            <span class="brand-tagline">Security Research</span>
+                        </div>
+                    </a>
+                    <p class="text-sm text-white/30 font-light leading-relaxed mb-5">Independent offensive security research — attack surface mapping, dark web exposure tracking, and hands-on vulnerability testing.</p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-11 h-11 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center hover:border-white/30 hover:bg-white/10 transition-all duration-300"><i class="fa-brands fa-x-twitter text-sm text-white/50"></i></a>
+                        <a href="#" class="w-11 h-11 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center hover:border-white/30 hover:bg-white/10 transition-all duration-300"><i class="fa-brands fa-linkedin-in text-sm text-white/50"></i></a>
+                        <a href="#" class="w-11 h-11 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center hover:border-white/30 hover:bg-white/10 transition-all duration-300"><i class="fa-brands fa-github text-sm text-white/50"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-heading font-bold text-sm tracking-wider uppercase text-white/60 mb-6">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='dark-web-intelligence.html'>Dark Web Intelligence</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='penetration-testing.html'>Penetration Testing</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='threat-response.html'>Threat Response &amp; Analysis</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='credential-leak-protection.html'>Credential Leak Protection</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='social-engineering.html'>Social Engineering Assessment</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='edr-assessment.html'>EDR Assessment</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-heading font-bold text-sm tracking-wider uppercase text-white/60 mb-6">Company</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1">Home</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='pricing.html'>Pricing</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='about.html'>About Us</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='team.html'>Our Team</a></li>
+                        <li><a class='text-sm text-white/30 hover:text-white/70 transition-colors duration-300 py-1' href='contact.html'>Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-white/10">
+                <p class="text-xs text-white/20">&copy; 2026 TrojSEC. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a class='text-xs text-white/20 hover:text-white/50 transition-colors py-2 px-1' href='privacy.html'>Privacy Policy</a>
+                    <a class='text-xs text-white/20 hover:text-white/50 transition-colors py-2 px-1' href='terms.html'>Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ============ Mobile menu ============
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const bar1 = document.getElementById('bar1');
+        const bar2 = document.getElementById('bar2');
+        const bar3 = document.getElementById('bar3');
+        let menuOpen = false;
+        menuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('open');
+            if (menuOpen) {
+                bar1.style.transform = 'rotate(45deg) translate(4px, 4px)';
+                bar2.style.opacity = '0';
+                bar3.style.transform = 'rotate(-45deg) translate(4px, -4px)';
+                document.body.style.overflow = 'hidden';
+            } else { closeMobileMenu(); }
+        });
+        function closeMobileMenu() {
+            menuOpen = false;
+            mobileMenu.classList.remove('open');
+            bar1.style.transform = '';
+            bar2.style.opacity = '1';
+            bar3.style.transform = '';
+            document.body.style.overflow = '';
+        }
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('mousemove', (e) => {
+                const rect = link.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
+                const y = ((e.clientY - rect.top) / rect.height * 100).toFixed(1);
+                link.style.setProperty('--nav-mx', x + '%');
+                link.style.setProperty('--nav-my', y + '%');
+            });
+        });
+
+        // ============ Reveal on scroll ============
+        const reveals = document.querySelectorAll('.reveal');
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+        }, { threshold: 0.1 });
+        reveals.forEach(r => io.observe(r));
+
+        // ============ Currency auto-detect ============
+        const RATES = { USD: 1, EUR: 0.93, SAR: 3.75 };
+        const SYMBOLS = { USD: '$', EUR: '€', SAR: '﷼' };
+        const CURRENCY_LABELS = { USD: 'USD', EUR: 'EUR', SAR: 'SAR' };
+        const ARAB_COUNTRIES = ['SA','AE','BH','KW','OM','QA','EG','JO','LB','IQ','SY','YE','TN','MA','DZ','LY','SD','PS','MR'];
+        const EU_COUNTRIES = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE'];
+
+        let currentCurrency = 'USD';
+
+        function renderPrices() {
+            // Public pricing withheld — direct figures replaced with a contact CTA.
+            document.querySelectorAll('.price-zone').forEach(zone => {
+                zone.innerHTML =
+                    '<p class="text-[11px] text-white/35 tracking-[0.15em] uppercase mb-3 font-body">Pricing</p>' +
+                    '<a href="Contact.html" class="inline-flex items-center gap-2 font-heading font-semibold text-[26px] tracking-tight text-white hover:text-white/70 transition-colors">Contact us <i class="fa-solid fa-arrow-right text-[14px]"></i></a>' +
+                    '<p class="text-[11px] text-white/25 font-body mt-2.5 font-light">Tailored to your scope</p>';
+            });
+        }
+
+        function updateIndicator(cur) {
+            const el = document.getElementById('currencyIndicator');
+            if (!el) return;
+            el.innerHTML = '<span class="inline-block w-1.5 h-1.5 rounded-full bg-green-500/60"></span> ' + SYMBOLS[cur] + ' ' + CURRENCY_LABELS[cur] + ' <span class="text-white/20">&middot;</span> <span class="text-white/20">auto-detected</span>';
+        }
+
+        function setCurrency(cur) {
+            currentCurrency = cur;
+            updateIndicator(cur);
+            renderPrices();
+        }
+
+        // Initial render with USD
+        setCurrency('USD');
+
+        // Currency auto-detect removed — pricing is now contact-only.
+    </script>
+</body>
+
+
+</html>
