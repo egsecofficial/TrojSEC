@@ -1,97 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-
-
 <head>
-    <meta charset="UTF-8">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="manifest" href="site.webmanifest">
-    <meta name="theme-color" content="#000000">
-    <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="any">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TROJSEC | Sample Report</title>
-    <script src="https://cdn.tailwindcss.com/"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <script>
-        tailwind.config = { theme: { extend: { fontFamily: { heading: ['Space Grotesk', 'system-ui', 'sans-serif'], body: ['Manrope', 'system-ui', 'sans-serif'] } } } }
-    </script>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; overflow-x: hidden; }
-        body { font-family: 'Manrope', system-ui, sans-serif; background: #030303; color: #ffffff; overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column; }
-        h1, h2, h3, h4 { font-family: 'Space Grotesk', system-ui, sans-serif; }
-        .grid-bg { background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 60px 60px; }
-        .brand-name { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.2em; text-transform: uppercase; }
-        .brand-dark { color: rgba(255,255,255,0.9); }
-        .brand-force { background: linear-gradient(135deg, #ffffff 0%, #555555 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050809">
+<title>Report outline | TrojSEC</title>
+<meta name="description" content="Explore the sections of a TrojSEC assessment report.">
+<meta property="og:title" content="Report outline | TrojSEC">
+<meta property="og:description" content="Explore the sections of a TrojSEC assessment report.">
+<meta property="og:image" content="https://trojsec.eg-sec.xyz/assets/helmet.webp">
+<link rel="icon" type="image/svg+xml" href="trojsec-mark-white.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" as="font" href="assets/space.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/studio.css">
+<script defer src="assets/studio.js"></script>
 </head>
-<body>
-    <nav class="border-b border-white/10 px-6 h-16 flex items-center justify-between">
-        <a href="index.html" class="flex items-center gap-3">
-            <img src="trojsec-mark-white.svg" alt="TROJSEC" class="h-9 w-auto object-contain">
-            <span class="brand-name"><span class="brand-dark">Troj</span><span class="brand-force">SEC</span></span>
-        </a>
-        <a href="index.html" class="text-sm text-white/50 hover:text-white transition-colors">
-            <i class="fa-solid fa-arrow-left text-xs mr-2"></i>Back to Home
-        </a>
-    </nav>
-
-    <main class="flex-1 flex items-center justify-center grid-bg relative overflow-hidden">
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-white/[0.02] rounded-full blur-[140px] pointer-events-none"></div>
-        <div class="max-w-2xl mx-auto px-6 py-24 text-center relative z-10">
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 mb-8">
-                <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
-                <span class="text-sm text-white/60">In Production</span>
-            </div>
-
-            <div class="w-20 h-20 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center mx-auto mb-8">
-                <i class="fa-solid fa-file-shield text-3xl text-white/60"></i>
-            </div>
-
-            <h1 class="font-heading font-bold text-4xl md:text-5xl tracking-tight leading-[1.05] mb-6">Sample Report Coming Soon</h1>
-            <p class="text-white/50 font-light text-lg leading-relaxed mb-10 max-w-xl mx-auto">
-                I'm putting together a sample report so you can see exactly what a deliverable looks like before deciding to work together.
-            </p>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12 text-left">
-                <div class="p-5 rounded-xl border border-white/10 bg-white/[0.02]">
-                    <i class="fa-solid fa-clipboard-list text-base text-white/50 mb-3"></i>
-                    <h4 class="font-heading font-bold text-sm mb-1">Executive Summary</h4>
-                    <p class="text-xs text-white/40 leading-relaxed">Plain-language risk overview for leadership.</p>
-                </div>
-                <div class="p-5 rounded-xl border border-white/10 bg-white/[0.02]">
-                    <i class="fa-solid fa-file-code text-base text-white/50 mb-3"></i>
-                    <h4 class="font-heading font-bold text-sm mb-1">Technical Findings</h4>
-                    <p class="text-xs text-white/40 leading-relaxed">Reproduction steps and remediation per issue.</p>
-                </div>
-                <div class="p-5 rounded-xl border border-white/10 bg-white/[0.02]">
-                    <i class="fa-solid fa-route text-base text-white/50 mb-3"></i>
-                    <h4 class="font-heading font-bold text-sm mb-1">Attack Path Narrative</h4>
-                    <p class="text-xs text-white/40 leading-relaxed">How an attacker would chain findings end-to-end.</p>
-                </div>
-            </div>
-
-            <div class="flex flex-col sm:flex-row gap-3 justify-center">
-                <a class='inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-black font-medium rounded-xl hover:bg-white/90 transition-all duration-300' href='contact.html'>
-                    Request Early Access
-                    <i class="fa-solid fa-arrow-right text-xs"></i>
-                </a>
-                <a href="index.html" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-white/15 text-white/80 font-medium rounded-xl hover:bg-white/5 hover:border-white/25 transition-all duration-300">
-                    Back to Home
-                </a>
-            </div>
-        </div>
-    </main>
-
-    <footer class="border-t border-white/10 py-6 text-center">
-        <p class="text-xs text-white/30">&copy; 2026 TrojSEC. All rights reserved.</p>
-    </footer>
-</body>
-
-
-</html>
+<body class="page-sample-report">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a class="brand" href="index.html" aria-label="TrojSEC home"><img src="trojsec-mark-white.svg" width="44" height="49" alt=""><span>Troj<b>SEC</b></span></a>
+<nav id="primary" aria-label="Main"><a href="index.html#services">Services</a><a href="index.html#solutions">Solutions</a><a href="about.html">About</a><a href="team.html">Team</a><a href="pricing.html">Pricing</a></nav>
+<div class="header-actions"><a class="btn headerlink" href="contact.html"><svg class="ico i-contact" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M3 3h18v14H9l-6 5zM7 8h10m-10 4h6"/></svg>Get in touch</a>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="primary"><svg class="ico i-menu" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg><svg class="ico i-close" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+</div></header>
+<main id="main">
+<section class="inner-hero"><div class="wrap pair">
+<div><div class="meta"><svg class="ico i-document" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>Report outline</div><h1>Inside the report<span>.</span></h1><p class="lead">The sample report is in production. Here’s what your engineering team and leadership can expect to find in it.</p><div class="actions"><a class="btn solid" href="contact.html"><svg class="ico i-mail" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Request early access</a></div></div><div class="artwork s0" aria-hidden="true"></div></div></section><section class="block split wrap information"><h2>Report sections<span>.</span></h2><div class="rows"><article><h3>Executive summary</h3><p>A concise overview of business risk and which issues need a decision first.</p></article><article><h3>Technical findings</h3><p>Evidence for each finding, its impact and practical recommendations for engineers.</p></article><article><h3>Attack path narrative</h3><p>How individual issues relate to each other and where a change can reduce the overall risk.</p></article></div></section></main>
+<footer><div class="wrap">
+<div class="footer-grid"><div><a class="brand" href="index.html" aria-label="TrojSEC home"><img src="trojsec-mark-white.svg" width="44" height="49" alt=""><span>Troj<b>SEC</b></span></a><p>Independent security research</p><a class="textlink" href="https://eg-sec.xyz/">Part of EG-SEC</a></div>
+<div><h2>Services</h2><a href="penetration-testing.html">Penetration Testing</a><a href="dark-web-intelligence.html">Dark Web Intelligence</a><a href="threat-response.html">Threat Response & Analysis</a><a href="credential-leak-protection.html">Credential Leak Protection</a><a href="social-engineering.html">Social Engineering Assessment</a><a href="edr-assessment.html">EDR Assessment</a></div>
+<div><h2>Company</h2><a href="about.html">About TrojSEC</a><a href="team.html">Team</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a></div>
+<div><h2>Resources</h2><a href="sample-report.html">Report outline</a><a href="https://blog.eg-sec.xyz/">EG-SEC Blog</a><a href="https://commusec.eg-sec.xyz/">CommuSEC</a></div>
+</div>
+<div class="footnote"><span>© 2026 TrojSEC</span><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div>
+</div></footer>
+</body></html>
