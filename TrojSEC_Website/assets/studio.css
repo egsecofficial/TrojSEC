@@ -229,7 +229,7 @@ footer h2{color:#ece9ea;margin-bottom:1.1rem}
  nav a{display:block;font-size:1.0625rem;border-bottom:1px solid var(--line)}
  nav a:last-child{border:none}
  .header-actions{gap:.85rem}
- #menu{display:grid;place-items:center;width:44px;height:44px;margin-right:-.6rem}
+ #menu{display:grid;place-items:center;width:44px;height:44px;margin:0}
  #menu .ico{width:1.55rem;height:1.55rem}
  #menu[aria-expanded="false"] .i-close,#menu[aria-expanded="true"] .i-menu{display:none}
  .meta{font-size:.8rem}
