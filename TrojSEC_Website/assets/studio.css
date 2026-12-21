@@ -324,3 +324,17 @@ footer h2{color:#ece9ea;margin-bottom:1.1rem}
  *,:before,:after{animation:none!important;transition:none!important}
  .raster,.glint{display:none}
 }
+
+.service-link{color:var(--type);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+.service-link:hover{color:var(--accent)}
+.meta .locale{font:600 1rem/1.65 Arial,sans-serif;letter-spacing:normal;margin-inline-start:.4rem}
+.meta:has(.locale){flex-wrap:wrap}
+html[lang=ar]{font-family:Space,Tahoma,Arial,sans-serif}
+:lang(ar):is(h1,h2,h3,.meta,footer h2){font-family:inherit;letter-spacing:normal;line-height:1.42}
+:lang(ar):is(p,p.lead){line-height:1.9}
+:lang(ar) .ar-helmet{width:100%;height:auto}
+:lang(ar) .pair .artwork{justify-self:center}
+:lang(ar) .brand{font-family:Space,sans-serif}
+:lang(ar) .meta{text-transform:none}
+@media(max-width:1000px){html[lang=ar] nav{gap:.8rem}html[lang=ar] .nav{gap:.7rem}}
+@media(max-width:700px){html[lang=ar] .ar-helmet{width:min(72%,16rem)}html[lang=ar] .inner-hero .pair{align-items:center}}
